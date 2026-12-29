@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة شرح الكيمياء: نظرية لويس والرنين | Dodo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            latin: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+    }
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: #1f2937;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+    /* Animated branding badge */
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes floatName {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    .brand-badge {
+      background: linear-gradient(120deg, #6366f1, #06b6d4, #ec4899, #8b5cf6);
+      background-size: 260% 260%;
+      animation: gradShift 6s ease infinite;
+    }
+    .brand-badge span {
+      display: inline-block;
+      animation: floatName 2.8s ease-in-out infinite;
+    }
+    /* Smooth slide transition */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-enter {
+      animation: fadeSlide 0.28s ease forwards;
+    }
+    /* Toggle chips */
+    .toggle-btn[data-active="true"] {
+      box-shadow: 0 0 0 2px currentColor inset;
+    }
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 999px; }
+    .chem-svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    /* Hide toggle layers when disabled */
+    body.hide-orig .layer-orig { display: none !important; }
+    body.hide-ar .layer-ar { display: none !important; }
+    body.hide-simple .layer-simple { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="menuToggleBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" title="قائمة السلايدات">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <div class="brand-badge px-3 py-1 rounded-full text-white text-xs font-bold tracking-wide shadow-sm shrink-0 ltr">
+          <span>Dodo</span>
+        </div>
+        <div class="hidden sm:block truncate">
+          <div class="text-sm font-extrabold leading-tight truncate">منصة شرح الكيمياء — لويس والرنين</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">المحاضرة 5 و 6 | المستوى الأول بيولوجي</div>
+        </div>
+      </div>
+
+      <!-- Independent Content Toggles + Theme -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="toggleOrig" data-active="true" class="toggle-btn px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 transition flex items-center gap-1" title="إظهار/إخفاء النص الأصلي">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Original
+        </button>
+        <button id="toggleAr" data-active="true" class="toggle-btn px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 transition flex items-center gap-1" title="إظهار/إخفاء الترجمة العربية">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ترجمة
+        </button>
+        <button id="toggleSimple" data-active="true" class="toggle-btn px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 transition flex items-center gap-1" title="إظهار/إخفاء الشرح المبسط">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> مبسط
+        </button>
+        <button id="themeBtn" class="p-1.5 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="تبديل الوضع الليلي/النهاري">
+          <i data-lucide="moon" id="themeIcon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div class="h-1 bg-slate-100 dark:bg-slate-800 w-full">
+      <div id="progressBar" class="h-full bg-gradient-to-l from-indigo-500 via-cyan-500 to-emerald-500 transition-all duration-300" style="width: 6.25%;"></div>
+    </div>
+  </header>
+
+  <!-- MAIN SHELL -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 flex gap-4 relative">
+
+    <!-- SLIDE SIDEBAR (Desktop) / Drawer (Mobile) -->
+    <aside id="slideSidebar" class="hidden lg:block w-72 shrink-0">
+      <div class="sticky top-20 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-3 max-h-[calc(100vh-6.5rem)] overflow-y-auto">
+        <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+          <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">خريطة السلايدات (16)</span>
+          <span id="sidebarProgressText" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">1 / 16</span>
+        </div>
+        <nav id="slideNavList" class="space-y-1"></nav>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobileDrawer" class="hidden fixed inset-0 z-50 lg:hidden">
+      <div id="mobileDrawerBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-white dark:bg-slate-900 shadow-xl p-4 overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
+          <span class="text-sm font-extrabold">خريطة السلايدات</span>
+          <button id="closeDrawerBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <nav id="mobileSlideNavList" class="space-y-1"></nav>
+      </div>
+    </div>
+
+    <!-- SLIDE CONTENT AREA -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <div id="slideContainer" class="flex-1"></div>
+
+      <!-- BOTTOM SLIDE CONTROLS -->
+      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <button id="prevSlideBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-bold flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          السابق
+        </button>
+
+        <div class="flex items-center gap-2 text-center">
+          <span id="bottomSlideCounter" class="text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300">1 / 16</span>
+        </div>
+
+        <button id="nextSlideBtn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center gap-2 transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+          التالي
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const state = {
+      currentSlide: 0,
+      showOrig: true,
+      showAr: true,
+      showSimple: true,
+      darkMode: false,
+      activeCoreMol: 'CCl4',
+      coreStep: 8,
+      activeQuizMol: 'NO3-',
+      activeDeficientMol: 'BCl3',
+      activeExpandedMol: 'POCl3',
+      practiceFilter: 'all',
+      selectedPracticeId: null,
+      // Exam Hub State
+      examMode: 'practice', // 'practice' | 'exam'
+      examFilter: 'all',
+      examQueue: [],
+      examIndex: 0,
+      examAnswers: {}, // qId -> optionIndex
+      examSubmitted: false,
+      wrongIds: [], // collected weaknesses
+      showQuizAr: true,
+      // Weaknesses retry
+      retryWrongOnly: false,
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('lewis_platform_state') || '{}');
+      if (Array.isArray(saved.wrongIds)) state.wrongIds = saved.wrongIds;
+      if (typeof saved.darkMode === 'boolean') state.darkMode = saved.darkMode;
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem('lewis_platform_state', JSON.stringify({
+          wrongIds: state.wrongIds,
+          darkMode: state.darkMode,
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    // =========================================================================
+    // SVG CHEMICAL LEWIS STRUCTURE LIBRARY (CRISP VECTOR DIAGRAMS)
+    // =========================================================================
+    function svgDots(x, y, side, count = 2, r = 2.6, color = '#0f172a') {
+      // side: 'top', 'bottom', 'left', 'right'
+      const d = 14;
+      const g = 5;
+      let pts = [];
+      if (side === 'top') pts = count === 2 ? [[x-g, y-d], [x+g, y-d]] : [[x, y-d]];
+      if (side === 'bottom') pts = count === 2 ? [[x-g, y+d], [x+g, y+d]] : [[x, y+d]];
+      if (side === 'left') pts = count === 2 ? [[x-d, y-g], [x-d, y+g]] : [[x-d, y]];
+      if (side === 'right') pts = count === 2 ? [[x+d, y-g], [x+d, y+g]] : [[x+d, y]];
+      return pts.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="${r}" fill="currentColor"/>`).join('');
+    }
+
+    function svgBond(x1, y1, x2, y2, order = 1, color = '#2563eb') {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const gap = order === 3 ? 5 : 4.2;
+      let offsets = order === 1 ? [0] : order === 2 ? [-gap/2, gap/2] : [-gap, 0, gap];
+      return offsets.map(o => `<line x1="${x1 + nx*o}" y1="${y1 + ny*o}" x2="${x2 + nx*o}" y2="${y2 + ny*o}" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>`).join('');
+    }
+
+    function svgAtom(x, y, label, fc = null, sub = '') {
+      let fcHtml = '';
+      if (fc !== null && fc !== '') {
+        const isZero = String(fc) === '0';
+        const bg = isZero ? '#10b981' : (String(fc).startsWith('+') ? '#ef4444' : '#6366f1');
+        fcHtml = `<g transform="translate(${x + 13}, ${y - 16})">
+          <circle cx="0" cy="0" r="8" fill="${bg}"/>
+          <text x="0" y="3" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${fc}</text>
+        </g>`;
+      }
+      return `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor" font-family="Inter,sans-serif">${label}</text>${fcHtml}`;
+    }
+
+    function svgBrackets(x1, y1, x2, y2, charge = '') {
+      const w = 10;
+      return `
+        <path d="M ${x1+w} ${y1} L ${x1} ${y1} L ${x1} ${y2} L ${x1+w} ${y2}" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M ${x2-w} ${y1} L ${x2} ${y1} L ${x2} ${y2} L ${x2-w} ${y2}" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        ${charge ? `<text x="${x2 + 6}" y="${y1 + 10}" font-size="13" font-weight="800" fill="#6366f1" font-family="Inter,sans-serif">${charge}</text>` : ''}
+      `;
+    }
+
+    function drawLewisSVG(key, stepLimit = 8) {
+      // Wrapper ensures clean dark/light contrast using currentColor
+      const wrap = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="chem-svg text-slate-900 dark:text-slate-100" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+      const showBonds = stepLimit >= 5;
+      const showMulti = stepLimit >= 6;
+      const showLone = stepLimit >= 7;
+      const showFC = stepLimit >= 8;
+
+      switch (key) {
+        case 'CCl4': {
+          let s = '';
+          if (showBonds) {
+            s += svgBond(120, 74, 120, 48, 1);
+            s += svgBond(120, 106, 120, 132, 1);
+            s += svgBond(103, 90, 74, 90, 1);
+            s += svgBond(137, 90, 166, 90, 1);
+          }
+          s += svgAtom(120, 90, 'C', showFC ? '0' : null);
+          s += svgAtom(120, 32, 'Cl', showFC ? '0' : null);
+          s += svgAtom(120, 148, 'Cl', showFC ? '0' : null);
+          s += svgAtom(56, 90, 'Cl', showFC ? '0' : null);
+          s += svgAtom(184, 90, 'Cl', showFC ? '0' : null);
+          if (showLone) {
+            s += svgDots(120, 32, 'top') + svgDots(120, 32, 'left') + svgDots(120, 32, 'right');
+            s += svgDots(120, 148, 'bottom') + svgDots(120, 148, 'left') + svgDots(120, 148, 'right');
+            s += svgDots(56, 90, 'left') + svgDots(56, 90, 'top') + svgDots(56, 90, 'bottom');
+            s += svgDots(184, 90, 'right') + svgDots(184, 90, 'top') + svgDots(184, 90, 'bottom');
+          }
+          return wrap(240, 180, s);
+        }
+        case 'HCN': {
+          let s = '';
+          if (showBonds) {
+            s += svgBond(76, 60, 114, 60, 1);
+            s += svgBond(146, 60, 184, 60, showMulti ? 3 : 1);
+          }
+          s += svgAtom(60, 60, 'H', showFC ? '0' : null);
+          s += svgAtom(130, 60, 'C', showFC ? '0' : null);
+          s += svgAtom(200, 60, 'N', showFC ? '0' : null);
+          if (showLone) s += svgDots(200, 60, 'right');
+          return wrap(260, 110, s);
+        }
+        case 'CN-': {
+          let s = svgBrackets(48, 22, 206, 96, '−');
+          if (showBonds) s += svgBond(106, 60, 148, 60, showMulti ? 3 : 1);
+          s += svgAtom(90, 60, 'C', showFC ? '-1' : null);
+          s += svgAtom(164, 60, 'N', showFC ? '0' : null);
+          if (showLone) s += svgDots(90, 60, 'left') + svgDots(164, 60, 'right');
+          return wrap(250, 115, s);
+        }
+        case 'CO32-': {
+          let s = svgBrackets(28, 14, 212, 148, '2−');
+          if (showBonds) {
+            s += svgBond(120, 74, 120, 48, 1);
+            s += svgBond(102, 102, 76, 118, showMulti ? 2 : 1);
+            s += svgBond(138, 102, 164, 118, 1);
+          }
+          s += svgAtom(120, 90, 'C', showFC ? '0' : null);
+          s += svgAtom(120, 34, 'O', showFC ? '-1' : null);
+          s += svgAtom(60, 126, 'O', showFC ? '0' : null);
+          s += svgAtom(180, 126, 'O', showFC ? '-1' : null);
+          if (showLone) {
+            s += svgDots(120, 34, 'top') + svgDots(120, 34, 'left') + svgDots(120, 34, 'right');
+            s += svgDots(60, 126, 'left') + svgDots(60, 126, 'bottom');
+            s += svgDots(180, 126, 'right') + svgDots(180, 126, 'bottom') + svgDots(180, 126, 'top');
+          }
+          return wrap(245, 168, s);
+        }
+        case 'NO3-': {
+          let s = svgBrackets(28, 14, 212, 148, '−');
+          if (showBonds) {
+            s += svgBond(120, 74, 120, 48, showMulti ? 2 : 1);
+            s += svgBond(102, 102, 76, 118, 1);
+            s += svgBond(138, 102, 164, 118, 1);
+          }
+          s += svgAtom(120, 90, 'N', showFC ? '+1' : null);
+          s += svgAtom(120, 34, 'O', showFC ? '0' : null);
+          s += svgAtom(60, 126, 'O', showFC ? '-1' : null);
+          s += svgAtom(180, 126, 'O', showFC ? '-1' : null);
+          if (showLone) {
+            s += svgDots(120, 34, 'left') + svgDots(120, 34, 'right');
+            s += svgDots(60, 126, 'left') + svgDots(60, 126, 'bottom') + svgDots(60, 126, 'top');
+            s += svgDots(180, 126, 'right') + svgDots(180, 126, 'bottom') + svgDots(180, 126, 'top');
+          }
+          return wrap(245, 168, s);
+        }
+        case 'HNO3': {
+          let s = '';
+          s += svgBond(52, 92, 82, 92, 1);
+          s += svgBond(116, 92, 148, 92, 1);
+          s += svgBond(165, 74, 165, 48, 2);
+          s += svgBond(182, 102, 208, 118, 1);
+          s += svgAtom(38, 92, 'H', showFC ? '0' : null);
+          s += svgAtom(99, 92, 'O', showFC ? '0' : null);
+          s += svgAtom(165, 92, 'N', showFC ? '+1' : null);
+          s += svgAtom(165, 34, 'O', showFC ? '0' : null);
+          s += svgAtom(224, 126, 'O', showFC ? '-1' : null);
+          s += svgDots(99, 92, 'top') + svgDots(99, 92, 'bottom');
+          s += svgDots(165, 34, 'left') + svgDots(165, 34, 'right');
+          s += svgDots(224, 126, 'right') + svgDots(224, 126, 'bottom') + svgDots(224, 126, 'top');
+          return wrap(270, 162, s);
+        }
+        case 'NH3': {
+          let s = '';
+          s += svgBond(103, 74, 72, 96, 1);
+          s += svgBond(120, 90, 120, 122, 1);
+          s += svgBond(137, 74, 168, 96, 1);
+          s += svgAtom(120, 72, 'N', showFC ? '0' : null);
+          s += svgAtom(58, 102, 'H', showFC ? '0' : null);
+          s += svgAtom(120, 138, 'H', showFC ? '0' : null);
+          s += svgAtom(182, 102, 'H', showFC ? '0' : null);
+          s += svgDots(120, 72, 'top');
+          return wrap(240, 165, s);
+        }
+        case 'NO': {
+          let s = '';
+          s += svgBond(96, 62, 144, 62, 2);
+          s += svgAtom(80, 62, 'N', showFC ? '0' : null);
+          s += svgAtom(160, 62, 'O', showFC ? '0' : null);
+          s += svgDots(80, 62, 'left', 2) + svgDots(80, 62, 'top', 1);
+          s += svgDots(160, 62, 'right', 2) + svgDots(160, 62, 'top', 2);
+          return wrap(240, 110, s);
+        }
+        case 'BCl3_wrong': {
+          let s = '';
+          s += svgBond(120, 74, 120, 48, 1);
+          s += svgBond(102, 98, 74, 114, 2, '#ef4444');
+          s += svgBond(138, 98, 166, 114, 1);
+          s += svgAtom(120, 90, 'B', '-1');
+          s += svgAtom(120, 34, 'Cl', '0');
+          s += svgAtom(58, 122, 'Cl', '+1');
+          s += svgAtom(182, 122, 'Cl', '0');
+          s += svgDots(120, 34, 'top') + svgDots(120, 34, 'left') + svgDots(120, 34, 'right');
+          s += svgDots(58, 122, 'left') + svgDots(58, 122, 'bottom');
+          s += svgDots(182, 122, 'right') + svgDots(182, 122, 'bottom') + svgDots(182, 122, 'top');
+          return wrap(240, 158, s);
+        }
+        case 'BCl3': {
+          let s = '';
+          s += svgBond(120, 74, 120, 48, 1);
+          s += svgBond(102, 98, 74, 114, 1);
+          s += svgBond(138, 98, 166, 114, 1);
+          s += svgAtom(120, 90, 'B', '0');
+          s += svgAtom(120, 34, 'Cl', '0');
+          s += svgAtom(58, 122, 'Cl', '0');
+          s += svgAtom(182, 122, 'Cl', '0');
+          s += svgDots(120, 34, 'top') + svgDots(120, 34, 'left') + svgDots(120, 34, 'right');
+          s += svgDots(58, 122, 'left') + svgDots(58, 122, 'bottom') + svgDots(58, 122, 'top');
+          s += svgDots(182, 122, 'right') + svgDots(182, 122, 'bottom') + svgDots(182, 122, 'top');
+          return wrap(240, 158, s);
+        }
+        case 'BeCl2_wrong': {
+          let s = '';
+          s += svgBond(76, 62, 104, 62, 2, '#ef4444');
+          s += svgBond(136, 62, 164, 62, 2, '#ef4444');
+          s += svgAtom(58, 62, 'Cl', '+1');
+          s += svgAtom(120, 62, 'Be', '-2');
+          s += svgAtom(182, 62, 'Cl', '+1');
+          s += svgDots(58, 62, 'top') + svgDots(58, 62, 'bottom');
+          s += svgDots(182, 62, 'top') + svgDots(182, 62, 'bottom');
+          return wrap(240, 110, s);
+        }
+        case 'BeCl2': {
+          let s = '';
+          s += svgBond(76, 62, 104, 62, 1);
+          s += svgBond(136, 62, 164, 62, 1);
+          s += svgAtom(58, 62, 'Cl', '0');
+          s += svgAtom(120, 62, 'Be', '0');
+          s += svgAtom(182, 62, 'Cl', '0');
+          s += svgDots(58, 62, 'left') + svgDots(58, 62, 'top') + svgDots(58, 62, 'bottom');
+          s += svgDots(182, 62, 'right') + svgDots(182, 62, 'top') + svgDots(182, 62, 'bottom');
+          return wrap(240, 110, s);
+        }
+        case 'PCl5': {
+          let s = '';
+          s += svgBond(120, 74, 120, 44, 1);
+          s += svgBond(102, 86, 68, 76, 1);
+          s += svgBond(138, 86, 172, 76, 1);
+          s += svgBond(110, 104, 86, 134, 1);
+          s += svgBond(130, 104, 154, 134, 1);
+          s += svgAtom(120, 90, 'P', '0');
+          s += svgAtom(120, 28, 'Cl', '0');
+          s += svgAtom(52, 74, 'Cl', '0');
+          s += svgAtom(188, 74, 'Cl', '0');
+          s += svgAtom(74, 146, 'Cl', '0');
+          s += svgAtom(166, 146, 'Cl', '0');
+          s += svgDots(120, 28, 'top');
+          s += svgDots(52, 74, 'left');
+          s += svgDots(188, 74, 'right');
+          s += svgDots(74, 146, 'bottom');
+          s += svgDots(166, 146, 'bottom');
+          return wrap(240, 178, s);
+        }
+        case 'POCl3_wrong': {
+          let s = '';
+          s += svgBond(120, 74, 120, 48, 1, '#ef4444');
+          s += svgBond(120, 106, 120, 132, 1);
+          s += svgBond(102, 90, 74, 90, 1);
+          s += svgBond(138, 90, 166, 90, 1);
+          s += svgAtom(120, 90, 'P', '+1');
+          s += svgAtom(120, 32, 'O', '-1');
+          s += svgAtom(120, 148, 'Cl', '0');
+          s += svgAtom(56, 90, 'Cl', '0');
+          s += svgAtom(184, 90, 'Cl', '0');
+          s += svgDots(120, 32, 'top') + svgDots(120, 32, 'left') + svgDots(120, 32, 'right');
+          return wrap(240, 180, s);
+        }
+        case 'POCl3': {
+          let s = '';
+          s += svgBond(120, 74, 120, 48, 2);
+          s += svgBond(120, 106, 120, 132, 1);
+          s += svgBond(102, 90, 74, 90, 1);
+          s += svgBond(138, 90, 166, 90, 1);
+          s += svgAtom(120, 90, 'P', '0');
+          s += svgAtom(120, 32, 'O', '0');
+          s += svgAtom(120, 148, 'Cl', '0');
+          s += svgAtom(56, 90, 'Cl', '0');
+          s += svgAtom(184, 90, 'Cl', '0');
+          s += svgDots(120, 32, 'left') + svgDots(120, 32, 'right');
+          return wrap(240, 180, s);
+        }
+        case 'SF4': {
+          let s = '';
+          s += svgBond(102, 82, 68, 82, 1);
+          s += svgBond(138, 82, 172, 82, 1);
+          s += svgBond(110, 96, 86, 126, 1);
+          s += svgBond(130, 96, 154, 126, 1);
+          s += svgAtom(120, 82, 'S', '0');
+          s += svgAtom(52, 82, 'F', '0');
+          s += svgAtom(188, 82, 'F', '0');
+          s += svgAtom(74, 138, 'F', '0');
+          s += svgAtom(166, 138, 'F', '0');
+          s += svgDots(120, 82, 'top', 2);
+          s += svgDots(52, 82, 'left') + svgDots(188, 82, 'right');
+          return wrap(240, 168, s);
+        }
+        case 'ClO3-_wrong': {
+          let s = svgBrackets(28, 14, 212, 148, '−');
+          s += svgBond(120, 74, 120, 48, 1, '#ef4444');
+          s += svgBond(102, 102, 76, 118, 1, '#ef4444');
+          s += svgBond(138, 102, 164, 118, 1, '#ef4444');
+          s += svgAtom(120, 90, 'Cl', '+2');
+          s += svgAtom(120, 34, 'O', '-1');
+          s += svgAtom(60, 126, 'O', '-1');
+          s += svgAtom(180, 126, 'O', '-1');
+          s += svgDots(120, 90, 'bottom', 2);
+          s += svgDots(120, 34, 'top') + svgDots(60, 126, 'left') + svgDots(180, 126, 'right');
+          return wrap(245, 168, s);
+        }
+        case 'ClO3-': {
+          let s = svgBrackets(28, 14, 212, 148, '−');
+          s += svgBond(120, 74, 120, 48, 1);
+          s += svgBond(102, 102, 76, 118, 2);
+          s += svgBond(138, 102, 164, 118, 2);
+          s += svgAtom(120, 90, 'Cl', '0');
+          s += svgAtom(120, 34, 'O', '-1');
+          s += svgAtom(60, 126, 'O', '0');
+          s += svgAtom(180, 126, 'O', '0');
+          s += svgDots(120, 90, 'bottom', 2);
+          s += svgDots(120, 34, 'top') + svgDots(120, 34, 'left') + svgDots(120, 34, 'right');
+          s += svgDots(60, 126, 'left') + svgDots(60, 126, 'bottom');
+          s += svgDots(180, 126, 'right') + svgDots(180, 126, 'bottom');
+          return wrap(245, 168, s);
+        }
+        case 'SO2_wrong': {
+          let s = '';
+          s += svgBond(76, 62, 104, 62, 2);
+          s += svgBond(136, 62, 164, 62, 1, '#ef4444');
+          s += svgAtom(58, 62, 'O', '0');
+          s += svgAtom(120, 62, 'S', '+1');
+          s += svgAtom(182, 62, 'O', '-1');
+          s += svgDots(120, 62, 'top', 2);
+          s += svgDots(58, 62, 'left') + svgDots(58, 62, 'bottom');
+          s += svgDots(182, 62, 'right') + svgDots(182, 62, 'top') + svgDots(182, 62, 'bottom');
+          return wrap(240, 110, s);
+        }
+        case 'SO2': {
+          let s = '';
+          s += svgBond(76, 62, 104, 62, 2);
+          s += svgBond(136, 62, 164, 62, 2);
+          s += svgAtom(58, 62, 'O', '0');
+          s += svgAtom(120, 62, 'S', '0');
+          s += svgAtom(182, 62, 'O', '0');
+          s += svgDots(120, 62, 'top', 2);
+          s += svgDots(58, 62, 'left') + svgDots(58, 62, 'bottom');
+          s += svgDots(182, 62, 'right') + svgDots(182, 62, 'bottom');
+          return wrap(240, 110, s);
+        }
+        case 'SF6': {
+          let s = '';
+          s += svgBond(120, 72, 92, 46, 1) + svgBond(120, 72, 148, 46, 1);
+          s += svgBond(100, 82, 62, 82, 1) + svgBond(140, 82, 178, 82, 1);
+          s += svgBond(120, 92, 92, 118, 1) + svgBond(120, 92, 148, 118, 1);
+          s += svgAtom(120, 82, 'S', '0');
+          s += svgAtom(84, 38, 'F', '0') + svgAtom(156, 38, 'F', '0');
+          s += svgAtom(48, 82, 'F', '0') + svgAtom(192, 82, 'F', '0');
+          s += svgAtom(84, 126, 'F', '0') + svgAtom(156, 126, 'F', '0');
+          return wrap(240, 155, s);
+        }
+        case 'SiF62-': {
+          let s = svgBrackets(18, 12, 222, 146, '2−');
+          s += svgBond(120, 72, 92, 46, 1) + svgBond(120, 72, 148, 46, 1);
+          s += svgBond(100, 82, 62, 82, 1) + svgBond(140, 82, 178, 82, 1);
+          s += svgBond(120, 92, 92, 118, 1) + svgBond(120, 92, 148, 118, 1);
+          s += svgAtom(120, 82, 'Si', '-2');
+          s += svgAtom(84, 38, 'F', '0') + svgAtom(156, 38, 'F', '0');
+          s += svgAtom(48, 82, 'F', '0') + svgAtom(192, 82, 'F', '0');
+          s += svgAtom(84, 126, 'F', '0') + svgAtom(156, 126, 'F', '0');
+          return wrap(250, 160, s);
+        }
+        case 'AlOH63-': {
+          let s = svgBrackets(18, 10, 222, 148, '3−');
+          s += svgBond(120, 70, 92, 44, 1) + svgBond(120, 70, 148, 44, 1);
+          s += svgBond(100, 80, 62, 80, 1) + svgBond(140, 80, 178, 80, 1);
+          s += svgBond(120, 90, 92, 116, 1) + svgBond(120, 90, 148, 116, 1);
+          s += svgAtom(120, 80, 'Al', '-3');
+          s += svgAtom(80, 38, 'OH', '0') + svgAtom(160, 38, 'OH', '0');
+          s += svgAtom(46, 80, 'OH', '0') + svgAtom(194, 80, 'OH', '0');
+          s += svgAtom(80, 124, 'OH', '0') + svgAtom(160, 124, 'OH', '0');
+          return wrap(252, 160, s);
+        }
+        case 'O3_res': {
+          let s = '';
+          // Structure 1
+          s += svgBond(52, 62, 80, 44, 2) + svgBond(104, 44, 132, 62, 1);
+          s += svgAtom(42, 72, 'O', '0') + svgAtom(92, 38, 'O', '+1') + svgAtom(142, 72, 'O', '-1');
+          // Double headed resonance arrow
+          s += `<line x1="172" y1="56" x2="218" y2="56" stroke="#f59e0b" stroke-width="3"/>
+                <polygon points="172,56 180,50 180,62" fill="#f59e0b"/>
+                <polygon points="218,56 210,50 210,62" fill="#f59e0b"/>`;
+          // Structure 2
+          s += svgBond(258, 62, 286, 44, 1) + svgBond(310, 44, 338, 62, 2);
+          s += svgAtom(248, 72, 'O', '-1') + svgAtom(298, 38, 'O', '+1') + svgAtom(348, 72, 'O', '0');
+          return wrap(390, 108, s);
+        }
+        case 'CO3_hybrid': {
+          let s = '';
+          s += svgAtom(120, 90, 'C', '0');
+          s += svgAtom(120, 32, 'O', '−2/3');
+          s += svgAtom(56, 128, 'O', '−2/3');
+          s += svgAtom(184, 128, 'O', '−2/3');
+          // dashed partial double bonds
+          const dash = (x1,y1,x2,y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2563eb" stroke-width="2.4"/><line x1="${x1+4}" y1="${y1+2}" x2="${x2+4}" y2="${y2+2}" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4 3"/>`;
+          s += dash(118, 72, 118, 46);
+          s += dash(100, 100, 74, 118);
+          s += dash(136, 100, 162, 118);
+          return wrap(245, 162, s);
+        }
+        default: {
+          return wrap(180, 70, `<text x="90" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#6366f1" font-family="Inter,sans-serif">${key}</text>`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // DATA FROM THE 47-PAGE LECTURE PDF
+    // =========================================================================
+    const SLIDES = [
+      { id: 'overview', num: 1, title: 'خريطة المحاضرة', icon: 'map', group: 'الأساسيات' },
+      { id: 'lewis-theory', num: 2, title: 'نظرية لويس والذرات', icon: 'atom', group: 'الأساسيات' },
+      { id: 'valence-bonds', num: 3, title: 'التكافؤ وعدد الروابط', icon: 'link', group: 'الأساسيات' },
+      { id: 'electronegativity', num: 4, title: 'السالبية الكهربية', icon: 'zap', group: 'الأساسيات' },
+      { id: 'eight-steps', num: 5, title: 'قالب الـ 8 خطوات + FC', icon: 'list-ordered', group: 'طريقة الحل' },
+      { id: 'core-solver', num: 6, title: 'مختبر الحل الأساسي', icon: 'flask-conical', group: 'طريقة الحل' },
+      { id: 'quiz1-solved', num: 7, title: 'كويز المحاضرة محلول', icon: 'check-circle-2', group: 'طريقة الحل' },
+      { id: 'exceptions-compare', num: 8, title: 'مقارنة الاستثناءات', icon: 'git-compare', group: 'الاستثناءات' },
+      { id: 'exc-odd', num: 9, title: 'استثناء 1: العدد الفردي (NO)', icon: 'alert-circle', group: 'الاستثناءات' },
+      { id: 'exc-deficient', num: 10, title: 'استثناء 2: ناقص الثمانية', icon: 'minus-circle', group: 'الاستثناءات' },
+      { id: 'exc-expanded', num: 11, title: 'استثناء 3: تمدد الغلاف', icon: 'plus-circle', group: 'الاستثناءات' },
+      { id: 'ion-vs-mol', num: 12, title: 'جزيء أم أيون؟', icon: 'scale', group: 'الاستثناءات' },
+      { id: 'resonance', num: 13, title: 'الرنين وهجين الرنين', icon: 'refresh-cw', group: 'الرنين' },
+      { id: 'practice-bank', num: 14, title: 'بنك الـ 26 + 9 جزيء', icon: 'layers', group: 'التدريب والامتحان' },
+      { id: 'exam-hub', num: 15, title: 'مركز الامتحان التفاعلي', icon: 'trophy', group: 'التدريب والامتحان' },
+      { id: 'weaknesses', num: 16, title: 'نقاط الضعف والملخص', icon: 'target', group: 'التدريب والامتحان' },
+    ];
+
+    const CORE_EXAMPLES = {
+      CCl4: {
+        name: 'CCl₄ (رابع كلوريد الكربون)',
+        central: 'C (أقل سالبية من Cl: C = 2.6, Cl = 3.2)',
+        V_eq: 'V = 4 (C) + 4 × 7 (Cl) = 32',
+        V_note: 'ملاحظة مهمة: في السلايد الأصلي مكتوب بالخطأ (from the two Cl atoms) لكن الحسبة الصحيحة لـ 4 ذرات كلور (4×7 = 28).',
+        N_eq: 'N = 8 (C) + 4 × 8 (Cl) = 40',
+        B_eq: 'B = N − V = 40 − 32 = 8 (يعني 4 روابط أحادية)',
+        bonds_note: 'توزيع 8 إلكترونات على 4 روابط أحادية (كل رابطة = إلكترونين).',
+        multi_note: 'لا توجد روابط ثنائية أو ثلاثية هنا لأن كل الـ 8 إلكترونات كفّت الروابط الأحادية.',
+        L_eq: 'L = V − B = 32 − 8 = 24 (12 زوج حر، 3 أزواج على كل Cl)',
+        fcRows: [
+          { atom: 'C', v: 4, l: 0, b: '8/2 = 4', fc: '0' },
+          { atom: 'Cl (×4)', v: 7, l: 6, b: '2/2 = 1', fc: '0' },
+        ]
+      },
+      HCN: {
+        name: 'HCN (سيانيد الهيدروجين)',
+        central: 'C (الهيدروجين H لا يكون ذرة مركزية أبداً، وC أقل سالبية من N)',
+        V_eq: 'V = 1 (H) + 4 (C) + 5 (N) = 10',
+        V_note: 'جزيء متعادل، لا نضيف ولا نحذف إلكترونات.',
+        N_eq: 'N = 2 (H) + 8 (C) + 8 (N) = 18',
+        B_eq: 'B = N − V = 18 − 10 = 8 (يعني 4 روابط)',
+        bonds_note: 'نبدأ بـ رابطة أحادية بين H–C ورابطة بين C–N (4 إلكترونات).',
+        multi_note: 'متبقي 4 إلكترونات رابطة → نعمل رابطة ثلاثية بين C≡N (لأن H لا يأخذ سوى رابطة واحدة).',
+        L_eq: 'L = V − B = 10 − 8 = 2 (زوج إلكتروني حر واحد على N)',
+        fcRows: [
+          { atom: 'H', v: 1, l: 0, b: '2/2 = 1', fc: '0' },
+          { atom: 'C', v: 4, l: 0, b: '8/2 = 4', fc: '0' },
+          { atom: 'N', v: 5, l: 2, b: '6/2 = 3', fc: '0' },
+        ]
+      },
+      'CN-': {
+        name: 'CN⁻ (أيون السيانيد)',
+        central: 'C و N (ذرتين فقط — نضع الأقواس [ ]⁻ حول الأيون)',
+        V_eq: 'V = 4 (C) + 5 (N) + 1 (شحنة سالبة) = 10',
+        V_note: 'أيون سالب (-1) → نضيف 1 إلكترون لإلكترونات التكافؤ.',
+        N_eq: 'N = 8 (C) + 8 (N) = 16',
+        B_eq: 'B = N − V = 16 − 10 = 6 (يعني 3 روابط)',
+        bonds_note: 'نبدأ برابطة واحدة بين C–N (إلكترونين).',
+        multi_note: 'متبقي 4 إلكترونات رابطة → تصبح رابطة ثلاثية C≡N.',
+        L_eq: 'L = V − B = 10 − 6 = 4 (زوج حر على C وزوج حر على N)',
+        fcRows: [
+          { atom: 'C', v: 4, l: 2, b: '6/2 = 3', fc: '-1' },
+          { atom: 'N', v: 5, l: 2, b: '6/2 = 3', fc: '0' },
+        ]
+      },
+      'CO32-': {
+        name: 'CO₃²⁻ (أيون الكربونات)',
+        central: 'C (أقل سالبية من O: C = 2.6, O = 3.4)',
+        V_eq: 'V = 4 (C) + 3 × 6 (O) + 2 (شحنة -2) = 24',
+        V_note: 'أيون سالب (-2) → نضيف 2 إلكترون لإلكترونات التكافؤ.',
+        N_eq: 'N = 8 (C) + 3 × 8 (O) = 32',
+        B_eq: 'B = N − V = 32 − 24 = 8 (يعني 4 روابط)',
+        bonds_note: 'نبدأ بـ 3 روابط أحادية بين C والـ 3 أكسجين (6 إلكترونات).',
+        multi_note: 'متبقي إلكترونين رابطين → نعمل رابطة ثنائية واحدة C=O (تُنتج 3 هياكل رنين).',
+        L_eq: 'L = V − B = 24 − 8 = 16 (2 زوج على O الثنائية، و3 أزواج على كل O أحادية)',
+        fcRows: [
+          { atom: 'C', v: 4, l: 0, b: '8/2 = 4', fc: '0' },
+          { atom: 'O (أحادية ×2)', v: 6, l: 6, b: '2/2 = 1', fc: '-1' },
+          { atom: 'O (ثنائية)', v: 6, l: 4, b: '4/2 = 2', fc: '0' },
+        ]
+      }
+    };
+
+    const QUIZ1_SOLVED = {
+      'NO3-': {
+        title: 'NO₃⁻ (أيون النترات)',
+        svg: 'NO3-',
+        central: 'N (أقل سالبية من O: N=3.0, O=3.4)',
+        calc: 'V = 5 + 3×6 + 1 = 24 | N = 8 + 3×8 = 32 | B = 32−24 = 8 (4 روابط) | L = 24−8 = 16',
+        fc: 'FC(N) = 5−0−4 = +1 | FC(O=) = 6−4−2 = 0 | FC(O−) = 6−6−1 = −1 (×2). المجموع = −1 ✓',
+        res: 'له 3 هياكل رنين (Resonance).'
+      },
+      'HNO3': {
+        title: 'HNO₃ (حمض النيتريك)',
+        svg: 'HNO3',
+        central: 'N (وH مرتبطة بإحدى ذرات الأكسجين O–H)',
+        calc: 'V = 1 + 5 + 3×6 = 24 | N = 2 + 8 + 3×8 = 34 | B = 34−24 = 10 (5 روابط) | L = 24−10 = 14',
+        fc: 'FC(H)=0 | FC(O-H)=6−4−2=0 | FC(N)=5−0−4=+1 | FC(O=)=0 | FC(O−)=−1. المجموع = 0 ✓',
+        res: 'له 2 هيكل رنين رئيسيين (و3 في شكل المحاضرة عند اعتبار توزيعات إضافية).'
+      },
+      'NH3': {
+        title: 'NH₃ (الأمونيا)',
+        svg: 'NH3',
+        central: 'N (لأن H لا يكون ذرة مركزية أبداً)',
+        calc: 'V = 5 + 3×1 = 8 | N = 8 + 3×2 = 14 | B = 14−8 = 6 (3 روابط) | L = 8−6 = 2 (زوج حر على N)',
+        fc: 'FC(N) = 5−2−3 = 0 | FC(H) = 1−0−1 = 0. مستقر جداً ✓',
+        res: 'لا يوجد رنين.'
+      },
+      'ClO3-': {
+        title: 'ClO₃⁻ (أيون الكلورات — تمدد غلاف التكافؤ)',
+        svg: 'ClO3-',
+        central: 'Cl (أقل سالبية من O: Cl=3.2, O=3.4)',
+        calc: 'V = 7 + 3×6 + 1 = 26 | N = 8 + 3×8 = 32 | B = 6 (ثم يتمدد لـ 10 لتقليل FC) | L = 26−10 = 16',
+        fc: 'الأكثر ثباتاً: FC(Cl) = 7−2−5 = 0 | FC(O=) = 0 (×2) | FC(O−) = −1. المجموع = −1 ✓',
+        res: 'له 3 هياكل رنين مكافئة.'
+      }
+    };
+
+    const DEFICIENT_DATA = {
+      BCl3: {
+        name: 'BCl₃ (ثالث كلوريد البورون — مجموعة 3A)',
+        wrongSvg: 'BCl3_wrong',
+        rightSvg: 'BCl3',
+        V: '3 + 3×7 = 24', N: '8 + 3×8 = 32',
+        wrongDesc: 'B = 32−24 = 8 (رابطة ثنائية) | L = 16',
+        wrongFC: 'FC(B) = 3−0−4 = −1 | FC(Cl=) = 7−4−2 = +1 | FC(Cl−) = 0',
+        rightDesc: 'B = 8 (−2) = 6 (3 روابط أحادية فقط!) | L = 24−6 = 18',
+        rightFC: 'FC(B) = 3−0−3 = 0 | FC(Cl) = 7−6−1 = 0 ✅ (6 إلكترونات حول B — الأكثر ثباتاً)'
+      },
+      BeCl2: {
+        name: 'BeCl₂ (كلوريد البريليوم — مجموعة 2A)',
+        wrongSvg: 'BeCl2_wrong',
+        rightSvg: 'BeCl2',
+        V: '2 + 2×7 = 16', N: '8 + 2×8 = 24',
+        wrongDesc: 'B = 24−16 = 8 (رابطتان ثنائيتان) | L = 8',
+        wrongFC: 'FC(Be) = 2−0−4 = −2 | FC(Cl) = 7−4−2 = +1',
+        rightDesc: 'B = 8 (−4) = 4 (رابطتان أحاديتان فقط!) | L = 16−4 = 12',
+        rightFC: 'FC(Be) = 2−0−2 = 0 | FC(Cl) = 7−6−1 = 0 ✅ (4 إلكترونات حول Be — الأكثر ثباتاً)'
+      }
+    };
+
+    const EXPANDED_DATA = {
+      PCl5: {
+        name: 'PCl₅ (خامس كلوريد الفوسفور)',
+        hasWrong: false,
+        rightSvg: 'PCl5',
+        calc: 'V = 5 + 5×7 = 40 | N = 8 + 5×8 = 48 | B = 48−40 = 8 (+2) = 10 | L = 40−10 = 30',
+        fc: 'FC(P) = 5−0−5 = 0 | FC(Cl) = 7−6−1 = 0 ✅ (10 إلكترونات حول الفوسفور — مدارات 3d)'
+      },
+      POCl3: {
+        name: 'POCl₃ (أوكسي كلوريد الفوسفور)',
+        hasWrong: true,
+        wrongSvg: 'POCl3_wrong',
+        rightSvg: 'POCl3',
+        calc: 'V = 5 + 6 + 3×7 = 32 | N = 8 + 8 + 3×8 = 40 | B = 8 (+2) = 10 | L = 32−10 = 22',
+        wrongFC: 'FC(P) = +1 | FC(O) = −1 | FC(Cl) = 0 ❌ (أقل ثباتاً)',
+        fc: 'FC(P) = 5−0−5 = 0 | FC(O) = 6−4−2 = 0 | FC(Cl) = 7−6−1 = 0 ✅ (الأكثر ثباتاً)'
+      },
+      SF4: {
+        name: 'SF₄ (رابع فلوريد الكبريت)',
+        hasWrong: false,
+        rightSvg: 'SF4',
+        calc: 'V = 6 + 4×7 = 34 | N = 8 + 4×8 = 40 | B = 40−34 = 6 (+2) = 8 | L = 34−8 = 26',
+        fc: 'FC(S) = 6−2−4 = 0 | FC(F) = 7−6−1 = 0 ✅ (10 إلكترونات حول S: 4 روابط + زوج حر)'
+      },
+      'ClO3-': {
+        name: 'ClO₃⁻ (أيون الكلورات)',
+        hasWrong: true,
+        wrongSvg: 'ClO3-_wrong',
+        rightSvg: 'ClO3-',
+        calc: 'V = 7 + 3×6 + 1 = 26 | N = 8 + 3×8 = 32 | B = 6 (+4) = 10 | L = 26−10 = 16',
+        wrongFC: 'FC(Cl) = 7−2−3 = +2 | FC(O) = −1 ❌ (أقل ثباتاً)',
+        fc: 'FC(Cl) = 7−2−5 = 0 | FC(OA) = −1 | FC(OB=) = 0 (×2) ✅ (الأكثر ثباتاً)'
+      },
+      SO2: {
+        name: 'SO₂ (ثاني أكسيد الكبريت)',
+        hasWrong: true,
+        wrongSvg: 'SO2_wrong',
+        rightSvg: 'SO2',
+        calc: 'V = 6 + 2×6 = 18 | N = 8 + 2×8 = 24 | B = 6 (+2) = 8 | L = 18−8 = 10',
+        wrongFC: 'FC(S) = 6−2−3 = +1 | FC(O=) = 0 | FC(O−) = −1 ❌ (أقل ثباتاً)',
+        fc: 'FC(S) = 6−2−4 = 0 | FC(O=) = 6−4−2 = 0 (×2) ✅ (الأكثر ثباتاً)'
+      }
+    };
+
+    const PRACTICE_MOLECULES = [
+      // Normal (12)
+      { id: 'p1', cat: 'normal', f: 'O₃', V: 18, N: 24, B: 6, L: 12, res: 2, fc: 'O(طرفي)=0, O(وسط)=+1, O(طرفي)=−1' },
+      { id: 'p2', cat: 'normal', f: 'CCl₄', V: 32, N: 40, B: 8, L: 24, res: 1, fc: 'C=0, Cl=0' },
+      { id: 'p3', cat: 'normal', f: 'NO₃⁻', V: 24, N: 32, B: 8, L: 16, res: 3, fc: 'N=+1, O(−)=−1 (×2), O(=)=0' },
+      { id: 'p4', cat: 'normal', f: 'HNO₃', V: 24, N: 34, B: 10, L: 14, res: 2, fc: 'N=+1, O(−)=−1, الباقي=0' },
+      { id: 'p5', cat: 'normal', f: 'NO₂⁻', V: 18, N: 24, B: 6, L: 12, res: 2, fc: 'N=0, O(=)=0, O(−)=−1' },
+      { id: 'p6', cat: 'normal', f: 'PCl₃', V: 26, N: 32, B: 6, L: 20, res: 1, fc: 'P=0, Cl=0' },
+      { id: 'p7', cat: 'normal', f: 'NOCl', V: 18, N: 24, B: 6, L: 12, res: 1, fc: 'N=0, O=0, Cl=0 (N مركزية)' },
+      { id: 'p8', cat: 'normal', f: 'COCl₂', V: 24, N: 32, B: 8, L: 16, res: 1, fc: 'C=0, O=0, Cl=0' },
+      { id: 'p9', cat: 'normal', f: 'NH₃', V: 8, N: 14, B: 6, L: 2, res: 1, fc: 'N=0, H=0' },
+      { id: 'p10', cat: 'normal', f: 'HCN', V: 10, N: 18, B: 8, L: 2, res: 1, fc: 'H=0, C=0, N=0' },
+      { id: 'p11', cat: 'normal', f: 'CO₂', V: 16, N: 24, B: 8, L: 8, res: 1, fc: 'C=0, O=0' },
+      { id: 'p12', cat: 'normal', f: 'CO', V: 10, N: 16, B: 6, L: 4, res: 1, fc: 'C=−1, O=+1 (رابطة ثلاثية)' },
+      // Odd (2) - Note PDF also lists O2 here
+      { id: 'o1', cat: 'odd', f: 'O₂', V: 12, N: 16, B: 4, L: 8, res: 1, fc: 'O=0 (رابطة ثنائية — أُدرج في قائمة المحاضرة)' },
+      { id: 'o2', cat: 'odd', f: 'NO', V: 11, N: 16, B: 5, L: 6, res: 2, fc: 'N=0, O=0 (عدد فردي!)' },
+      // Deficient (3)
+      { id: 'd1', cat: 'deficient', f: 'BF₃', V: 24, N: 32, B: '6 (بعد −2)', L: 18, res: 1, fc: 'B=0, F=0 (6 إلكترونات حول B)' },
+      { id: 'd2', cat: 'deficient', f: 'BCl₃', V: 24, N: 32, B: '6 (بعد −2)', L: 18, res: 1, fc: 'B=0, Cl=0 (6 إلكترونات حول B)' },
+      { id: 'd3', cat: 'deficient', f: 'BeCl₂', V: 16, N: 24, B: '4 (بعد −4)', L: 12, res: 1, fc: 'Be=0, Cl=0 (4 إلكترونات حول Be)' },
+      // Expanded (9)
+      { id: 'e1', cat: 'expanded', f: 'ClF₃', V: 28, N: 32, B: '6 (3 روابط)', L: 22, res: 1, fc: 'Cl=0, F=0 (10 إلكترونات حول Cl)' },
+      { id: 'e2', cat: 'expanded', f: 'BrF₅', V: 42, N: 48, B: '10 (5 روابط)', L: 32, res: 1, fc: 'Br=0, F=0 (12 إلكترون حول Br)' },
+      { id: 'e3', cat: 'expanded', f: 'SF₄', V: 34, N: 40, B: '8 (+2)', L: 26, res: 1, fc: 'S=0, F=0 (10 إلكترونات حول S)' },
+      { id: 'e4', cat: 'expanded', f: 'SF₆', V: 48, N: 56, B: '12 (+4)', L: 36, res: 1, fc: 'S=0, F=0 (12 إلكترون حول S)' },
+      { id: 'e5', cat: 'expanded', f: 'PCl₅', V: 40, N: 48, B: '10 (+2)', L: 30, res: 1, fc: 'P=0, Cl=0 (10 إلكترونات حول P)' },
+      { id: 'e6', cat: 'expanded', f: 'POCl₃', V: 32, N: 40, B: '10 (+2)', L: 22, res: 1, fc: 'P=0, O=0, Cl=0' },
+      { id: 'e7', cat: 'expanded', f: 'SO₂', V: 18, N: 24, B: '8 (+2)', L: 10, res: 1, fc: 'S=0, O=0 (رابطتان ثنائيتان)' },
+      { id: 'e8', cat: 'expanded', f: 'SO₄²⁻', V: 32, N: 40, B: '12 (+4)', L: 20, res: 6, fc: 'S=0, O(=)=0 (×2), O(−)=−1 (×2)' },
+      { id: 'e9', cat: 'expanded', f: 'ClO₃⁻', V: 26, N: 32, B: '10 (+4)', L: 16, res: 3, fc: 'Cl=0, O(=)=0 (×2), O(−)=−1' },
+    ];
+
+    const RESONANCE_LIST = [
+      { f: 'O₃', count: 2, note: 'أوزون — رابطة أحادية وأخرى ثنائية تتبادلان' },
+      { f: 'CO₃²⁻', count: 3, note: 'كربونات — هجين بشحنة −2/3 على كل O' },
+      { f: 'SO₄²⁻', count: 6, note: 'كبريتات — رابطتان ثنائيتان تتوزعان على 4 ذرات O' },
+      { f: 'NO₃⁻', count: 3, note: 'نترات — رابطة ثنائية تتبادل على 3 ذرات O' },
+      { f: 'HNO₃', count: '2 (أو 3)', note: 'حمض نيتريك — الهيدروجين ثابتة على إحدى O' },
+      { f: 'NO₂⁻', count: 2, note: 'نيتريت — رابطة ثنائية تتبادل بين ذرتي O' },
+      { f: 'HCOO⁻', count: 2, note: 'أيون فورمات — رابطتان متكافئتان' },
+      { f: 'HCOOH', count: '1 أساسي (2 مع فصل شحنات)', note: 'حمض فورميك' },
+      { f: 'CH₃COOH', count: '1 أساسي (2 عند التأين CH₃COO⁻)', note: 'حمض خليك' },
+    ];
+
+    // Exam Hub Question Bank (MCQ + T/F, answers mixed)
+    const EXAM_QUESTIONS = [
+      {
+        id: 'q1', type: 'mcq', tag: 'Lewis Theory',
+        en: 'According to Lewis Theory, what is the transfer of electrons responsible for forming?',
+        ar: 'وفقاً لنظرية لويس، ما نوع الرابطة الناتجة عن انتقال الإلكترونات؟',
+        opts: [
+          { en: 'Ionic bonds', ar: 'روابط أيونية' },
+          { en: 'Covalent bonds', ar: 'روابط تساهمية' },
+          { en: 'Resonance hybrids', ar: 'هجين الرنين' },
+          { en: 'Hydrogen bonds', ar: 'روابط هيدروجينية' },
+        ],
+        ans: 0,
+        exp: 'انتقال الإلكترونات (transfer) → روابط أيونية (Ionic). أما المشاركة/التقاسم (sharing) → روابط تساهمية (Covalent).'
+      },
+      {
+        id: 'q2', type: 'tf', tag: 'Central Atom',
+        en: 'Hydrogen (H) and Fluorine (F) can never be central atoms in a Lewis structure.',
+        ar: 'الهيدروجين (H) والفلور (F) لا يمكن أن يكونا ذرات مركزية أبداً في هيكل لويس.',
+        opts: [{ en: 'True', ar: 'صح' }, { en: 'False', ar: 'خطأ' }],
+        ans: 0,
+        exp: 'صحيح — لأنهما يحتاجان رابطة واحدة فقط ولا يمكنهما الارتباط بأكثر من ذرة.'
+      },
+      {
+        id: 'q3', type: 'mcq', tag: 'Electronegativity',
+        en: 'Which element has the highest electronegativity on the Pauling scale?',
+        ar: 'أي عنصر يمتلك أعلى سالبية كهربية على مقياس بولينج؟',
+        opts: [
+          { en: 'Francium (Fr = 0.7)', ar: 'الفرنسيوم' },
+          { en: 'Oxygen (O = 3.4)', ar: 'الأكسجين' },
+          { en: 'Fluorine (F = 4.0)', ar: 'الفلور' },
+          { en: 'Chlorine (Cl = 3.2)', ar: 'الكلور' },
+        ],
+        ans: 2,
+        exp: 'الفلور F هو الأعلى سالبية كهربية (4.0)، والفرنسيوم Fr هو الأقل (0.7).'
+      },
+      {
+        id: 'q4', type: 'tf', tag: 'Formal Charge',
+        en: 'A Formal Charge of +2 or −2 is more favorable (more stable) than a Formal Charge of 0.',
+        ar: 'الشحنة الاسمية +2 أو −2 أكثر استقراراً من الشحنة الاسمية 0.',
+        opts: [{ en: 'True', ar: 'صح' }, { en: 'False', ar: 'خطأ' }],
+        ans: 1,
+        exp: 'خطأ! FC = 0 هو الأفضل والأكثر استقراراً (the best)، ±1 مقبول، ±2 أقل تفضيلاً واستقراراً.'
+      },
+      {
+        id: 'q5', type: 'mcq', tag: '8-Step Formula',
+        en: 'In the 8-step Lewis structure method, which formula calculates Bonding electrons (B)?',
+        ar: 'في طريقة الـ 8 خطوات، ما القانون المستخدم لحساب الإلكترونات المشاركة في الروابط (B)؟',
+        opts: [
+          { en: 'B = V − N', ar: 'B = V − N' },
+          { en: 'B = N − V', ar: 'B = N − V' },
+          { en: 'B = V − L', ar: 'B = V − L' },
+          { en: 'B = V − L − ½N', ar: 'B = V − L − ½N' },
+        ],
+        ans: 1,
+        exp: 'B = N − V (عدد إلكترونات الأغلفة المكتملة ناقص عدد إلكترونات التكافؤ).'
+      },
+      {
+        id: 'q6', type: 'mcq', tag: 'Worked Example',
+        en: 'What is the total number of valence electrons (V) in the carbonate ion CO₃²⁻?',
+        ar: 'ما إجمالي عدد إلكترونات التكافؤ (V) في أيون الكربونات CO₃²⁻؟',
+        opts: [
+          { en: '22', ar: '22' },
+          { en: '24', ar: '24' },
+          { en: '32', ar: '32' },
+          { en: '20', ar: '20' },
+        ],
+        ans: 1,
+        exp: 'V = 4 (C) + 3×6 (O) + 2 (شحنة سالبة −2) = 24.'
+      },
+      {
+        id: 'q7', type: 'tf', tag: 'Octet Deficient',
+        en: 'In the most stable Lewis structure of BCl₃, Boron (B) is surrounded by 8 electrons with a double bond.',
+        ar: 'في هيكل لويس الأكثر استقراراً لـ BCl₃، يحاط البورون بـ 8 إلكترونات مع رابطة ثنائية.',
+        opts: [{ en: 'True', ar: 'صح' }, { en: 'False', ar: 'خطأ' }],
+        ans: 1,
+        exp: 'خطأ! الأفضل لـ BCl₃ هو 3 روابط أحادية فقط (6 إلكترونات حول B) لأن FC تصبح 0 للجميع.'
+      },
+      {
+        id: 'q8', type: 'mcq', tag: 'Valence Expansion',
+        en: 'Why can third-period elements like P, S, and Cl expand their valence shell beyond 8 electrons?',
+        ar: 'لماذا تستطيع عناصر الدورة الثالثة مثل P و S و Cl تمديد غلاف التكافؤ لأكثر من 8 إلكترونات؟',
+        opts: [
+          { en: 'Because they have high electronegativity', ar: 'لأن سالبيتها الكهربية عالية' },
+          { en: 'Because of participation by low-energy 3d orbitals', ar: 'بسبب مشاركة مدارات 3d ذات الطاقة المنخفضة' },
+          { en: 'Because they belong to Group 2A', ar: 'لأنها تنتمي للمجموعة 2A' },
+          { en: 'Because they have no valence electrons', ar: 'لأنه ليس لها إلكترونات تكافؤ' },
+        ],
+        ans: 1,
+        exp: 'عناصر الدورة الثالثة تحتوي على مدارات 3d فارغة ذات طاقة منخفضة تسمح بتمدد غلاف التكافؤ.'
+      },
+      {
+        id: 'q9', type: 'mcq', tag: 'Molecule vs Ion',
+        en: 'In the lecture exercise, what is the charge of SiF₆ based on formal charges?',
+        ar: 'في تمرين المحاضرة، ما شحنة SiF₆ بناءً على الشحنات الاسمية؟',
+        opts: [
+          { en: '0 (Molecule)', ar: '0 (جزيء متعادل)' },
+          { en: '−1 (Ion)', ar: '−1 (أيون)' },
+          { en: '−2 (Ion)', ar: '−2 (أيون)' },
+          { en: '−3 (Ion)', ar: '−3 (أيون)' },
+        ],
+        ans: 2,
+        exp: 'FC(Si) = 4 − 6 − 0 = −2 و FC(F) = 0 → إذن SiF₆²⁻ أيون شحنته −2.'
+      },
+      {
+        id: 'q10', type: 'tf', tag: 'Resonance',
+        en: 'Experimentally, ozone (O₃) has two identical bonds rather than one single and one double bond.',
+        ar: 'عملياً/تجريبياً، جزيء الأوزون (O₃) يحتوي على رابطتين متماثلتين وليس رابطة أحادية وأخرى ثنائية.',
+        opts: [{ en: 'True', ar: 'صح' }, { en: 'False', ar: 'خطأ' }],
+        ans: 0,
+        exp: 'صحيح — وهذا هو الدليل التجريبي على وجود هجين الرنين (Resonance Hybrid).'
+      },
+      {
+        id: 'q11', type: 'mcq', tag: 'Resonance Count',
+        en: 'How many resonance structures does the sulfate ion (SO₄²⁻) have?',
+        ar: 'كم عدد صيغ الرنين التي يحتوي عليها أيون الكبريتات (SO₄²⁻)؟',
+        opts: [
+          { en: '2', ar: '2' },
+          { en: '3', ar: '3' },
+          { en: '4', ar: '4' },
+          { en: '6', ar: '6' },
+        ],
+        ans: 3,
+        exp: 'SO₄²⁻ له 6 هياكل رنين (كما يظهر في الصفحة الأخيرة من المحاضرة).'
+      },
+      {
+        id: 'q12', type: 'mcq', tag: 'Odd Electrons',
+        en: 'Which molecule is an example of an odd number of valence electrons (V = 11)?',
+        ar: 'أي جزيء يمثل استثناء العدد الفردي من إلكترونات التكافؤ (V = 11)؟',
+        opts: [
+          { en: 'CO', ar: 'CO' },
+          { en: 'NO', ar: 'NO' },
+          { en: 'SO₂', ar: 'SO₂' },
+          { en: 'BeCl₂', ar: 'BeCl₂' },
+        ],
+        ans: 1,
+        exp: 'NO: V = 5 (N) + 6 (O) = 11 إلكترون تكافؤ (عدد فردي).'
+      },
+      {
+        id: 'q13', type: 'mcq', tag: 'Valence & Bonds',
+        en: 'Halogens (F, Cl, Br, I) often form how many covalent bonds?',
+        ar: 'الهالوجينات (F, Cl, Br, I) غالباً ما تكوّن كم رابطة تساهمية؟',
+        opts: [
+          { en: '1 bond', ar: 'رابطة واحدة' },
+          { en: '2 bonds', ar: 'رابطتان' },
+          { en: '3 bonds', ar: '3 روابط' },
+          { en: '4 bonds', ar: '4 روابط' },
+        ],
+        ans: 0,
+        exp: 'الهالوجينات في المجموعة 7A → تحتاج إلكترون واحد → غالباً 1 bond.'
+      },
+      {
+        id: 'q14', type: 'mcq', tag: 'Formal Charge',
+        en: 'What is the formal charge of Aluminum (Al) in Al(OH)₆?',
+        ar: 'ما الشحنة الاسمية للألمنيوم (Al) في Al(OH)₆؟',
+        opts: [
+          { en: '0', ar: '0' },
+          { en: '−2', ar: '−2' },
+          { en: '−3', ar: '−3' },
+          { en: '+3', ar: '+3' },
+        ],
+        ans: 2,
+        exp: 'Al في المجموعة 3A ومكوّن 6 روابط بدون أزواج حرة → FC(Al) = 3 − 6 − 0 = −3.'
+      }
+    ];
+
+    // =========================================================================
+    // HELPER: BILINGUAL BLOCK & KEYWORD CARDS
+    // =========================================================================
+    function biBlock(orig, ar, simple = '', badge = '') {
+      return `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-3.5 sm:p-4 space-y-2 shadow-sm">
+          ${badge ? `<span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">${badge}</span>` : ''}
+          <p class="layer-orig ltr text-sm font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">${orig}</p>
+          <p class="layer-ar text-sm font-semibold text-emerald-700 dark:text-emerald-300 leading-relaxed border-r-2 border-emerald-500 pr-2.5">${ar}</p>
+          ${simple ? `<p class="layer-simple text-xs sm:text-[13px] text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 rounded-lg px-3 py-2 leading-relaxed"><strong>الخلاصة بالبلدي:</strong> ${simple}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function keywordCards(items) {
+      return `
+        <div class="mt-4">
+          <div class="flex items-center gap-2 mb-2.5">
+            <i data-lucide="book-open" class="w-4 h-4 text-indigo-500"></i>
+            <h3 class="text-sm font-extrabold">مصطلحات ومفاتيح مهمة</h3>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${items.map(it => `
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-3">
+                <div class="ltr font-extrabold text-xs text-indigo-600 dark:text-indigo-400">${it.en}</div>
+                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">${it.ar}</div>
+                <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">${it.desc}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER INDIVIDUAL SLIDES
+    // =========================================================================
+    function renderSlideContent(index) {
+      const id = SLIDES[index].id;
+
+      // SLIDE 1: OVERVIEW
+      if (id === 'overview') {
+        return `
+          <div class="space-y-5">
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
+              <div class="max-w-2xl space-y-3 relative z-10">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/15 backdrop-blur px-3 py-1 rounded-full">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  المحاضرة الخامسة والسادسة — المستوى الأول بيولوجي
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">نظرية لويس، الشحنة الاسمية، الاستثناءات والرنين</h1>
+                <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">
+                  منصة تفاعلية مصممة عشان <strong>تفهم وتحفظ وتحل في الامتحان</strong> من غير ما تضيع خطوة واحدة ولا تتوه في زحمة السلايدات. استخدم أزرار <strong>Original / ترجمة / مبسط</strong> فوق في أي وقت.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-2.5">
+                  <button onclick="goToSlide(4)" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-extrabold text-sm hover:bg-indigo-50 transition shadow">ابدأ بقالب الـ 8 خطوات</button>
+                  <button onclick="goToSlide(14)" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition">ادخل الامتحان التفاعلي</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${[
+                { n: '1', t: 'الأساسيات', d: 'نظرية لويس، جدول النقاط، عدد الروابط، والسالبية الكهربية', target: 1, c: 'indigo' },
+                { n: '2', t: 'قالب الحل', d: 'الـ 8 خطوات كاملة + مختبر تفاعلي لكل الأمثلة والكويز', target: 4, c: 'emerald' },
+                { n: '3', t: 'الاستثناءات', d: 'مقارنة الفردي، الناقص للثمانية، تمدد الغلاف، وأيون أم جزيء', target: 7, c: 'amber' },
+                { n: '4', t: 'الرنين والامتحان', d: 'هجين الرنين + بنك 35 جزيء + اختبار بنظام نقط الضعف', target: 12, c: 'rose' },
+              ].map(m => `
+                <button onclick="goToSlide(${m.target})" class="text-right rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-${m.c}-500 hover:shadow-md transition group">
+                  <div class="w-8 h-8 rounded-lg bg-${m.c}-100 dark:bg-${m.c}-950/60 text-${m.c}-700 dark:text-${m.c}-300 font-extrabold flex items-center justify-center mb-3">${m.n}</div>
+                  <div class="font-extrabold text-sm group-hover:text-${m.c}-600">${m.t}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${m.d}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600"><i data-lucide="layers" class="w-5 h-5"></i></div>
+                <div><div class="text-lg font-extrabold">26 + 9</div><div class="text-xs text-slate-500">جزيء تدريب لويس ورنين كامل</div></div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600"><i data-lucide="check-square" class="w-5 h-5"></i></div>
+                <div><div class="text-lg font-extrabold">8 خطوات</div><div class="text-xs text-slate-500">محلولة تفاعلياً بدون حذف خطوة</div></div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600"><i data-lucide="target" class="w-5 h-5"></i></div>
+                <div><div class="text-lg font-extrabold">14 سؤال</div><div class="text-xs text-slate-500">وضع تدريب + امتحان + نقط ضعف</div></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 2: LEWIS THEORY & ATOMS
+      if (id === 'lewis-theory') {
+        const groups = [
+          { g: 'IA (1)', e: '1', cfg: 'ns¹', ex: 'H· / Li· / Na·', dots: '• Li' },
+          { g: 'IIA (2)', e: '2', cfg: 'ns²', ex: 'Be: / Mg:', dots: '• Be •' },
+          { g: 'IIIA (13)', e: '3', cfg: 'ns²np¹', ex: 'B / Al', dots: '· B ··' },
+          { g: 'IVA (14)', e: '4', cfg: 'ns²np²', ex: 'C / Si', dots: '· C : ·' },
+          { g: 'VA (15)', e: '5', cfg: 'ns²np³', ex: 'N / P', dots: '·· N : ·' },
+          { g: 'VIA (16)', e: '6', cfg: 'ns²np⁴', ex: 'O / S', dots: '·· O : :' },
+          { g: 'VIIA (17)', e: '7', cfg: 'ns²np⁵', ex: 'F / Cl / Br / I', dots: '·· F :::' },
+          { g: 'VIIIA (18)', e: '8 (except He)', cfg: 'ns²np⁶', ex: 'He / Ne / Ar', dots: ':: Ne ::' },
+        ];
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2"><span class="text-indigo-500">02.</span> نظرية لويس وهياكل الذرات</h2>
+            <div class="grid md:grid-cols-2 gap-3">
+              ${biBlock(
+                'A Lewis dot structure for an atom consists of the symbol for the element and one dot for each valence electron. It is used for the s and p block elements (representative elements).',
+                'يتكون هيكل لويس النقطي للذرة من رمز العنصر ونقطة واحدة لكل إلكترون تكافؤ. يتم استخدامه لعناصر الفئة s و p (العناصر الممثلة).',
+                'رقم المجموعة = عدد إلكترونات التكافؤ = عدد النقاط حول رمز العنصر.',
+                'تعريف أساسي'
+              )}
+              ${biBlock(
+                '• Electron transfer leads to ionic bonds. • Electron sharing leads to covalent bonds. • Electrons are transferred or shared to give each atom a noble gas configuration (Octet Rule).',
+                '• انتقال الإلكترونات يؤدي إلى روابط أيونية. • تقاسم/مشاركة الإلكترونات يؤدي إلى روابط تساهمية. • يتم النقل أو المشاركة للوصول لتركيب الغاز النبيل (قاعدة الثمانيات).',
+                'نقل = أيونية (موجب وسالب) | مشاركة = تساهمية (شيرينج) والهدف الوصول لـ 8 إلكترونات.',
+                'أفكار نظرية لويس'
+              )}
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 overflow-x-auto">
+              <div class="text-sm font-extrabold mb-3">جدول هياكل لويس النقطية للعناصر الممثلة (s و p)</div>
+              <table class="w-full text-xs sm:text-sm text-center border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800">
+                    <th class="p-2.5 border border-slate-200 dark:border-slate-700">المجموعة (Group)</th>
+                    ${groups.map(x => `<th class="p-2 border border-slate-200 dark:border-slate-700 ltr font-bold">${x.g}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-2.5 font-bold bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">إلكترونات التكافؤ</td>
+                    ${groups.map(x => `<td class="p-2 border border-slate-200 dark:border-slate-700 font-extrabold text-indigo-600 dark:text-indigo-400 ltr">${x.e}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-bold bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">التوزيع الإلكتروني</td>
+                    ${groups.map(x => `<td class="p-2 border border-slate-200 dark:border-slate-700 ltr text-slate-600 dark:text-slate-300 font-semibold">${x.cfg}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-bold bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">أمثلة</td>
+                    ${groups.map(x => `<td class="p-2 border border-slate-200 dark:border-slate-700 ltr font-bold">${x.ex}</td>`).join('')}
+                  </tr>
+                </tbody>
+              </table>
+              <p class="text-[11px] text-slate-500 mt-2">💡 تذكر: الهيليوم (He) في المجموعة VIIIA لكنه يمتلك <strong>إلكترونين فقط</strong> (except He).</p>
+            </div>
+
+            ${keywordCards([
+              { en: 'Valence Electrons', ar: 'إلكترونات التكافؤ', desc: 'إلكترونات الغلاف الخارجي وهي المسؤولة عن تكوين الروابط الكيميائية.' },
+              { en: 'Octet Rule', ar: 'قاعدة الثمانيات', desc: 'ميل الذرة للوصول إلى 8 إلكترونات في غلافها الخارجي مثل الغاز النبيل.' },
+              { en: 'Representative Elements', ar: 'العناصر الممثلة', desc: 'عناصر المجموعات الرئيسية (الفئتين s و p).' },
+            ])}
+          </div>
+        `;
+      }
+
+      // SLIDE 3: VALENCE & NUMBER OF BONDS
+      if (id === 'valence-bonds') {
+        const fams = [
+          { name: 'Halogens', ar: 'الهالوجينات', els: 'F, Br, Cl, I', grp: '7A', dots: 7, bonds: 1, color: 'emerald' },
+          { name: 'Chalcogens', ar: 'الكالكوجينات', els: 'O, S', grp: '6A', dots: 6, bonds: 2, color: 'cyan' },
+          { name: 'Nitrogen Group', ar: 'مجموعة النيتروجين', els: 'N, P', grp: '5A', dots: 5, bonds: 3, color: 'indigo' },
+          { name: 'Carbon Group', ar: 'مجموعة الكربون', els: 'C, Si', grp: '4A', dots: 4, bonds: 4, color: 'purple' },
+        ];
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2"><span class="text-indigo-500">03.</span> إلكترونات التكافؤ وعدد الروابط</h2>
+            ${biBlock(
+              'In general, the number of bonds depends on the number of valence electrons.',
+              'بشكل عام، يعتمد عدد الروابط التساهمية على عدد إلكترونات التكافؤ.',
+              'القاعدة السريعة للحفظ: عدد الروابط المعتاد = 8 − رقم المجموعة (مثال: الأكسجين 8−6 = رابطتين).',
+              'قاعدة ذهبية للحفظ السريع'
+            )}
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${fams.map(f => `
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center space-y-2 shadow-sm hover:-translate-y-0.5 transition">
+                  <div class="text-xs font-bold px-2.5 py-0.5 rounded-full inline-block bg-${f.color}-50 text-${f.color}-700 dark:bg-${f.color}-950/60 dark:text-${f.color}-300">Group ${f.grp}</div>
+                  <div class="ltr font-extrabold text-base">${f.name}</div>
+                  <div class="text-xs text-slate-500">${f.ar}</div>
+                  <div class="py-2 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 ltr font-extrabold text-sm">${f.els}</div>
+                  <div class="text-3xl font-extrabold text-${f.color}-600 dark:text-${f.color}-400">${f.bonds}</div>
+                  <div class="text-xs font-bold">${f.bonds === 1 ? 'رابطة واحدة غالباً' : f.bonds === 2 ? 'رابطتان غالباً' : `${f.bonds} روابط غالباً`}</div>
+                  <div class="text-[11px] text-slate-500 ltr">${f.dots} valence e⁻ → 8 − ${f.dots} = ${f.bonds}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/30 p-4 text-xs sm:text-sm leading-relaxed">
+              <strong>⚠️ ملحوظة امتحان:</strong> كلمة <strong>often (غالباً)</strong> مهمة جداً، لأن بعض العناصر زي النيتروجين في <span class="ltr font-bold">NO₃⁻</span> أو الكبريت والفوسفور في تمدد الغلاف قد تكون روابط مختلفة عن المعتاد!
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 4: ELECTRONEGATIVITY
+      if (id === 'electronegativity') {
+        const keyEls = [
+          { sym: 'Fr', val: '0.7', note: 'الأقل سالبية', c: 'bg-sky-200 text-sky-900' },
+          { sym: 'H', val: '2.2', note: 'ليست مركزية أبداً', c: 'bg-teal-200 text-teal-900' },
+          { sym: 'B', val: '2.0', note: 'نقص ثمانية', c: 'bg-teal-200 text-teal-900' },
+          { sym: 'C', val: '2.6', note: 'مركزية ممتازة', c: 'bg-emerald-300 text-emerald-950' },
+          { sym: 'N', val: '3.0', note: 'عالية', c: 'bg-emerald-400 text-emerald-950' },
+          { sym: 'P', val: '2.2', note: 'أقل من O و Cl', c: 'bg-teal-200 text-teal-900' },
+          { sym: 'S', val: '2.6', note: 'أقل من O و F', c: 'bg-emerald-300 text-emerald-950' },
+          { sym: 'Cl', val: '3.2', note: 'أقل من O (3.4)', c: 'bg-cyan-500 text-white' },
+          { sym: 'O', val: '3.4', note: 'ثاني أعلى', c: 'bg-indigo-600 text-white' },
+          { sym: 'F', val: '4.0', note: 'الأعلى — ليست مركزية', c: 'bg-rose-600 text-white' },
+        ];
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2"><span class="text-indigo-500">04.</span> السالبية الكهربية واختيار الذرة المركزية</h2>
+            ${biBlock(
+              'The electronegativity scale is a set of numbers that relates the power of an atom to attract electrons toward itself within a molecule (Pauling / Mulliken scales).',
+              'مقياس السالبية الكهربية هو مجموعة من الأرقام تربط قدرة الذرة على جذب الإلكترونات نحو نفسها داخل الجزيء (مثل مقياس بولينج ومقياس موليكن).',
+              'تزداد السالبية من أسفل اليسار (Fr = 0.7 الأقل) إلى أعلى اليمين (F = 4.0 الأعلى).',
+              'مفهوم السالبية الكهربية'
+            )}
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div class="text-sm font-extrabold mb-3">أهم قيم السالبية الكهربية المطلوبة في مسائل المحاضرة (مقياس Pauling)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                ${keyEls.map(el => `
+                  <div class="rounded-xl p-3 text-center ${el.c} shadow-sm">
+                    <div class="ltr text-xl font-extrabold">${el.sym}</div>
+                    <div class="ltr text-sm font-bold opacity-90">${el.val}</div>
+                    <div class="text-[11px] font-bold mt-1 opacity-90">${el.note}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 p-4">
+                <div class="font-extrabold text-sm text-emerald-800 dark:text-emerald-300 mb-1">✅ قاعدة اختيار الذرة المركزية</div>
+                <p class="text-xs sm:text-sm leading-relaxed">الذرة <strong>الأقل سالبية كهربية</strong> تذهب إلى المركز (وهي الذرة التي تحتاج أكبر عدد من الإلكترونات لإكمال ثمانيتها). مثال: في <span class="ltr font-bold">ClO₃⁻</span> نضع <strong>Cl (3.2)</strong> في المركز لأنها أقل من <strong>O (3.4)</strong>.</p>
+              </div>
+              <div class="rounded-2xl border border-rose-200 dark:border-rose-900 bg-rose-50/70 dark:bg-rose-950/30 p-4">
+                <div class="font-extrabold text-sm text-rose-800 dark:text-rose-300 mb-1">🚫 ممنوعات الذرة المركزية</div>
+                <p class="text-xs sm:text-sm leading-relaxed"><strong>الهيدروجين (H)</strong> و<strong>الفلور (F)</strong> ليسا ذرتين مركزيتين <strong>أبداً</strong> مهما كانت الظروف.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 5: 8-STEP MASTER TEMPLATE
+      if (id === 'eight-steps') {
+        const steps = [
+          { n: 1, t: 'تحديد الذرة المركزية', en: 'Determine the central atom', d: 'العنصر الأقل سالبية كهربية (ما عدا H و F).' },
+          { n: 2, t: 'حساب إلكترونات التكافؤ (V)', en: 'Valence electrons (V)', d: 'مجموع أرقام المجموعات. للأيون السالب نضيف قيمة الشحنة، وللموجب نطرحها.' },
+          { n: 3, t: 'إلكترونات الأغلفة المكتملة (N)', en: 'Shell electrons (N)', d: '8 لكل ذرة ممثلة، و 2 فقط لكل ذرة هيدروجين H.' },
+          { n: 4, t: 'إلكترونات الروابط (B)', en: 'Bonding electrons: B = N − V', d: 'ناتج طرح V من N. اقسم على 2 تعرف عدد الروابط.' },
+          { n: 5, t: 'توزيع إلكترونات الروابط', en: 'Distribute bonding electrons', d: 'ضع زوج إلكترونات (رابطة أحادية) بين الذرة المركزية وكل ذرة طرفية.' },
+          { n: 6, t: 'الروابط الثنائية والثلاثية', en: 'Multiple bonds (Double / Triple)', d: 'لو تبقى إلكترونات من B: الثنائية غالباً بين C, N, O, S — الثلاثية بين C, N, O.' },
+          { n: 7, t: 'الإلكترونات غير المشاركة (L)', en: 'Non-bonding electrons: L = V − B', d: 'تُوزع كأزواج حرة لإكمال الثماني لكل ذرة (الهيدروجين 2 فقط).' },
+          { n: 8, t: 'حساب الشحنة الاسمية (FC)', en: 'Formal Charge: FC = V − L − ½B', d: 'FC = رقم المجموعة − الإلكترونات الحرة − عدد الروابط.' },
+        ];
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2"><span class="text-indigo-500">05.</span> القالب الذهبي: الـ 8 خطوات لحل أي هيكل لويس</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${steps.map(s => `
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between shadow-sm">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center">${s.n}</span>
+                    </div>
+                    <div class="text-sm font-extrabold">${s.t}</div>
+                    <div class="layer-orig ltr text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">${s.en}</div>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${s.d}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="font-extrabold text-sm">ميزان ثبات الشحنة الاسمية (Formal Charge Stability)</div>
+                <div class="ltr font-extrabold text-sm text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-lg">FC = V − L − ½B</div>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-2.5 text-center text-xs sm:text-sm font-bold">
+                <div class="rounded-xl p-3 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">FC = 0 → الأفضل والأكثر ثباتاً (The best)</div>
+                <div class="rounded-xl p-3 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-900">FC = +1 / −1 → مقبول (Accepted)</div>
+                <div class="rounded-xl p-3 bg-rose-50 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-900">FC = +2 / −2 → أقل تفضيلاً (Less favorable)</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 6: INTERACTIVE 8-STEP SOLVER (CORE EXAMPLES)
+      if (id === 'core-solver') {
+        const mol = CORE_EXAMPLES[state.activeCoreMol];
+        const st = state.coreStep;
+        const stepRows = [
+          { n: 1, title: 'الذرة المركزية', val: mol.central },
+          { n: 2, title: 'إلكترونات التكافؤ (V)', val: `${mol.V_eq} — ${mol.V_note}` },
+          { n: 3, title: 'إلكترونات الأغلفة المكتملة (N)', val: mol.N_eq },
+          { n: 4, title: 'إلكترونات الروابط (B = N − V)', val: mol.B_eq },
+          { n: 5, title: 'توزيع الروابط الأحادية', val: mol.bonds_note },
+          { n: 6, title: 'الروابط الثنائية والثلاثية', val: mol.multi_note },
+          { n: 7, title: 'الأزواج الحرة (L = V − B)', val: mol.L_eq },
+          { n: 8, title: 'الشحنة الاسمية (FC = V − L − ½B)', val: 'انظر جدول التحقق أسفل الرسم.' },
+        ];
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">06.</span> مختبر الحل التفاعلي: خطوة بخطوة</h2>
+              <div class="flex gap-1.5 flex-wrap">
+                ${Object.keys(CORE_EXAMPLES).map(k => `
+                  <button onclick="setCoreMol('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ltr transition ${state.activeCoreMol === k ? 'bg-indigo-600 text-white shadow' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'}">${k}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-4">
+              <!-- Live SVG Diagram Panel -->
+              <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col items-center justify-between gap-3">
+                <div class="w-full flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">${mol.name}</span>
+                  <span class="text-[11px] font-bold bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">حتى خطوة ${st} / 8</span>
+                </div>
+                <div class="py-2 w-full flex items-center justify-center min-h-[170px] bg-slate-50/70 dark:bg-slate-800/40 rounded-xl">
+                  ${drawLewisSVG(state.activeCoreMol, st)}
+                </div>
+                <div class="w-full space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <button onclick="setCoreStep(${Math.max(1, st-1)})" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">− خطوة</button>
+                    <input type="range" min="1" max="8" value="${st}" oninput="setCoreStep(Number(this.value))" class="flex-1 accent-indigo-600" />
+                    <button onclick="setCoreStep(${Math.min(8, st+1)})" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">+ خطوة</button>
+                  </div>
+                  <button onclick="setCoreStep(8)" class="w-full py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">إظهار الحل الكامل (8 خطوات)</button>
+                </div>
+              </div>
+
+              <!-- Steps Checklist -->
+              <div class="lg:col-span-7 space-y-2">
+                ${stepRows.map(r => {
+                  const active = r.n <= st;
+                  return `
+                    <div onclick="setCoreStep(${r.n})" class="cursor-pointer rounded-xl border p-2.5 sm:p-3 transition flex items-start gap-2.5 ${active ? 'border-indigo-300 dark:border-indigo-800 bg-white dark:bg-slate-900 shadow-sm' : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 opacity-50'}">
+                      <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${active ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${r.n}</span>
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold">${r.title}</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${active ? r.val : 'اضغط لإظهار هذه الخطوة'}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${st >= 8 ? `
+              <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 p-4 overflow-x-auto">
+                <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mb-2">جدول حساب الشحنة الاسمية (Formal Charge)</div>
+                <table class="w-full text-xs sm:text-sm text-center border-collapse">
+                  <thead class="bg-slate-100 dark:bg-slate-800">
+                    <tr>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">الذرة</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 ltr">V (Valence)</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 ltr">L (Lone)</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 ltr">½ B (Bonds)</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 ltr">FC</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${mol.fcRows.map(rw => `
+                      <tr>
+                        <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">${rw.atom}</td>
+                        <td class="p-2 border border-slate-200 dark:border-slate-700 ltr">${rw.v}</td>
+                        <td class="p-2 border border-slate-200 dark:border-slate-700 ltr">${rw.l}</td>
+                        <td class="p-2 border border-slate-200 dark:border-slate-700 ltr">${rw.b}</td>
+                        <td class="p-2 border border-slate-200 dark:border-slate-700 ltr font-extrabold ${rw.fc === '0' ? 'text-emerald-600' : 'text-indigo-600'}">${rw.fc}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // SLIDE 7: QUIZ 1 SOLVED
+      if (id === 'quiz1-solved') {
+        const q = QUIZ1_SOLVED[state.activeQuizMol];
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">07.</span> كويز المحاضرة محلول كاملاً (صفحة 20)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">اضغط على أي جزيء من الأربعة لعرض رسم لويس والخطوات والشحنة الاسمية:</p>
+            <div class="flex flex-wrap gap-2">
+              ${Object.keys(QUIZ1_SOLVED).map(k => `
+                <button onclick="setQuizMol('${k}')" class="px-4 py-2 rounded-xl ltr text-sm font-extrabold transition ${state.activeQuizMol === k ? 'bg-indigo-600 text-white shadow' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'}">${k}</button>
+              `).join('')}
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 items-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+              <div class="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 flex items-center justify-center min-h-[180px]">
+                ${drawLewisSVG(q.svg, 8)}
+              </div>
+              <div class="space-y-3">
+                <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">${q.title}</div>
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 text-xs sm:text-sm"><strong>الذرة المركزية:</strong> ${q.central}</div>
+                <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-3 text-xs sm:text-sm ltr font-semibold text-emerald-900 dark:text-emerald-200">${q.calc}</div>
+                <div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/40 p-3 text-xs sm:text-sm font-semibold text-indigo-900 dark:text-indigo-200">${q.fc}</div>
+                <div class="text-xs font-bold text-amber-700 dark:text-amber-300">🔁 الرنين: ${q.res}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 8: EXCEPTIONS COMPARISON
+      if (id === 'exceptions-compare') {
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">08.</span> مقارنة شاملة لاستثناءات قاعدة الثماني</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">لاحظ: ترقيم المحاضرة يقفز من (1) إلى (3) ثم (4) — جمعناهم لك في جدول مقارنة واحد يثبت في دماغك فوراً:</p>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto shadow-sm">
+              <table class="w-full text-xs sm:text-sm text-right border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800">
+                    <th class="p-3 border border-slate-200 dark:border-slate-700">نوع الاستثناء</th>
+                    <th class="p-3 border border-slate-200 dark:border-slate-700">عدد الإلكترونات حول المركزية</th>
+                    <th class="p-3 border border-slate-200 dark:border-slate-700">السبب / العناصر</th>
+                    <th class="p-3 border border-slate-200 dark:border-slate-700">التعديل على قانون B</th>
+                    <th class="p-3 border border-slate-200 dark:border-slate-700">أمثلة المحاضرة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 font-extrabold text-amber-600">1. عدد فردي (Odd e⁻)</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700">لا يمكن إكمال 8 لكل الذرات</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700">إجمالي V فردي</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700">ينتج رقم فردي (مثل 5)</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 ltr font-bold">NO (V=11)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 font-extrabold text-cyan-600">2. ناقص للثمانية (Deficient)</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>4</strong> (لـ 2A) أو <strong>6</strong> (لـ 3A)</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700">أحماض لويس: Be (2A) و B, Al (3A)</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-rose-600">ننقص B (−2 أو −4) لمنع الروابط الثنائية</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 ltr font-bold">BCl₃, BF₃, BeCl₂</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 font-extrabold text-indigo-600">3. تمدد الغلاف (Expanded)</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700"><strong>10 أو 12</strong> إلكترون</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700">عناصر الدورة الثالثة بسبب مدارات <strong>3d</strong></td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">نزود B (+2 أو +4) لتقليل FC للصفر</td>
+                    <td class="p-3 border border-slate-200 dark:border-slate-700 ltr font-bold">PCl₅, POCl₃, SF₄, SF₆, ClO₃⁻, SO₂</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <button onclick="goToSlide(8)" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 font-bold text-xs hover:shadow transition">اذهب لشرح NO ←</button>
+              <button onclick="goToSlide(9)" class="p-3 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 text-cyan-800 dark:text-cyan-200 font-bold text-xs hover:shadow transition">اذهب لشرح BCl₃ و BeCl₂ ←</button>
+              <button onclick="goToSlide(10)" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200 font-bold text-xs hover:shadow transition">اذهب لشرح تمدد الغلاف ←</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 9: EXCEPTION 1 - ODD ELECTRONS (NO)
+      if (id === 'exc-odd') {
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-amber-500">09.</span> الاستثناء الأول: العدد الفردي لإلكترونات التكافؤ (NO)</h2>
+            ${biBlock(
+              'Molecules with an odd number of valence electrons: NO (V = 5 + 6 = 11). Resonance occurs when more than one valid Lewis structure can be written.',
+              'الجزيئات ذات العدد الفردي من إلكترونات التكافؤ مثل NO (عدد إلكترونات التكافؤ = 11). يحدث الرنين عندما يمكن كتابة أكثر من هيكل لويس صحيح.',
+              'في NO الناتج B = 5 (فردي) فبنحط رابطة ثنائية (4 إلكترونات) والإلكترون الفردي الخامس يقف على الذرة الأقل سالبية (N) عشان FC = 0 للاتنين!'
+            )}
+            <div class="grid md:grid-cols-2 gap-4 items-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+              <div class="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 flex items-center justify-center">
+                ${drawLewisSVG('NO', 8)}
+              </div>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 ltr font-bold">1- V = 5 (N) + 6 (O) = 11 (جزيء متعادل)</div>
+                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 ltr font-bold">2- N = 8 + 8 = 16</div>
+                <div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 ltr font-bold text-amber-800 dark:text-amber-200">3- B = N − V = 16 − 11 = 5</div>
+                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 ltr font-bold">4- L = V − B = 11 − 5 = 6</div>
+                <div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 ltr font-bold text-emerald-800 dark:text-emerald-200">FC(N) = 5 − 3 − 2 = 0 | FC(O) = 6 − 4 − 2 = 0 ✅ Stable</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 10: EXCEPTION 2 - OCTET DEFICIENT
+      if (id === 'exc-deficient') {
+        const d = DEFICIENT_DATA[state.activeDeficientMol];
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-cyan-500">10.</span> الاستثناء الثاني: الجزيئات الناقصة للثمانية</h2>
+              <div class="flex gap-2">
+                ${Object.keys(DEFICIENT_DATA).map(k => `
+                  <button onclick="setDeficientMol('${k}')" class="px-3.5 py-1.5 rounded-xl ltr text-xs font-extrabold transition ${state.activeDeficientMol === k ? 'bg-cyan-600 text-white shadow' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'}">${k}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${biBlock(
+              'Group 3A atoms (B, Al) only have 6 electrons around them. Group 2A atoms (Be) only have 4 electrons around them (Lewis acids).',
+              'ذرات المجموعة الثالثة (3A) تحاط بـ 6 إلكترونات فقط (نقص إلكترون)، والمجموعة الثانية (2A) تحاط بـ 4 إلكترونات فقط.',
+              'الامتحان بيسألك ليه مبنعملش رابطة ثنائية في BCl₃ أو BeCl₂؟ الإجابة: لأن الرابطة الأحادية بتخلي الشحنة الاسمية (FC = 0) للكل، أما الثنائية بتدي شحنات عالية وأقل ثباتاً!'
+            )}
+
+            <div class="text-sm font-extrabold text-center py-1 text-slate-600 dark:text-slate-300">${d.name} — (V = ${d.V} | N = ${d.N})</div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="rounded-2xl border-2 border-rose-300 dark:border-rose-900 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-rose-700 dark:text-rose-400 text-sm">❌ أقل ثباتاً (Less Stable)</span>
+                  <span class="text-[11px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">مرفوض</span>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-3">${drawLewisSVG(d.wrongSvg, 8)}</div>
+                <div class="text-xs ltr font-semibold text-slate-600 dark:text-slate-300">${d.wrongDesc}</div>
+                <div class="text-xs ltr font-extrabold text-rose-700 dark:text-rose-400">${d.wrongFC}</div>
+              </div>
+
+              <div class="rounded-2xl border-2 border-emerald-400 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-emerald-700 dark:text-emerald-400 text-sm">✅ الأكثر ثباتاً (More Stable)</span>
+                  <span class="text-[11px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">الإجابة الصحيحة</span>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-3">${drawLewisSVG(d.rightSvg, 8)}</div>
+                <div class="text-xs ltr font-semibold text-slate-600 dark:text-slate-300">${d.rightDesc}</div>
+                <div class="text-xs ltr font-extrabold text-emerald-700 dark:text-emerald-400">${d.rightFC}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 11: EXCEPTION 3 - VALENCE SHELL EXPANSION
+      if (id === 'exc-expanded') {
+        const ex = EXPANDED_DATA[state.activeExpandedMol];
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">11.</span> الاستثناء الثالث: تمدد غلاف التكافؤ (3d)</h2>
+              <div class="flex gap-1.5 flex-wrap">
+                ${Object.keys(EXPANDED_DATA).map(k => `
+                  <button onclick="setExpandedMol('${k}')" class="px-3 py-1.5 rounded-xl ltr text-xs font-extrabold transition ${state.activeExpandedMol === k ? 'bg-indigo-600 text-white shadow' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'}">${k}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${biBlock(
+              'Attributed to participation in bonding by d orbitals (third-period elements have low-energy 3d-subshell). E.g. 15P: [Ne] 3s² 3p³ 3d⁰.',
+              'يحدث ذلك بسبب مشاركة المدارات d في الترابط لأن عناصر الدورة الثالثة تحتوي على مدارات 3d ذات الطاقة المنخفضة.',
+              'عكس الناقص للثمانية: هنا بنزود روابط (B + 2 أو + 4) عشان نخلي الشحنة الاسمية (FC) أقرب ما يمكن للصفر!'
+            )}
+
+            <div class="text-sm font-extrabold text-center text-indigo-600 dark:text-indigo-400">${ex.name}</div>
+            <div class="text-xs text-center ltr font-bold bg-slate-100 dark:bg-slate-800 py-2 px-3 rounded-xl">${ex.calc}</div>
+
+            ${ex.hasWrong ? `
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="rounded-2xl border-2 border-rose-300 dark:border-rose-900 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-3">
+                  <div class="font-extrabold text-rose-700 dark:text-rose-400 text-sm">❌ قبل التمدد (أقل ثباتاً)</div>
+                  <div class="bg-white dark:bg-slate-900 rounded-xl p-3">${drawLewisSVG(ex.wrongSvg, 8)}</div>
+                  <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400">${ex.wrongFC}</div>
+                </div>
+                <div class="rounded-2xl border-2 border-emerald-400 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-3">
+                  <div class="font-extrabold text-emerald-700 dark:text-emerald-400 text-sm">✅ بعد التمدد (الأكثر ثباتاً)</div>
+                  <div class="bg-white dark:bg-slate-900 rounded-xl p-3">${drawLewisSVG(ex.rightSvg, 8)}</div>
+                  <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">${ex.fc}</div>
+                </div>
+              </div>
+            ` : `
+              <div class="rounded-2xl border-2 border-emerald-400 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 p-5 flex flex-col items-center gap-3">
+                <div class="font-extrabold text-emerald-700 dark:text-emerald-400 text-sm">✅ الهيكل المستقر (${ex.name})</div>
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 w-full max-w-sm">${drawLewisSVG(ex.rightSvg, 8)}</div>
+                <div class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400 text-center">${ex.fc}</div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // SLIDE 12: MOLECULE VS ION
+      if (id === 'ion-vs-mol') {
+        const items = [
+          { t: 'SF₆', svg: 'SF6', type: 'Molecule (جزيء)', chg: '0', calc: 'FC(S) = 6−6−0 = 0 | FC(F) = 7−1−6 = 0', c: 'emerald' },
+          { t: 'SiF₆²⁻', svg: 'SiF62-', type: 'Ion (أيون)', chg: '−2', calc: 'FC(Si) = 4−6−0 = −2 | FC(F) = 7−1−6 = 0', c: 'indigo' },
+          { t: 'PCl₅', svg: 'PCl5', type: 'Molecule (جزيء)', chg: '0', calc: 'FC(P) = 5−5−0 = 0 | FC(Cl) = 7−1−6 = 0', c: 'emerald' },
+          { t: 'Al(OH)₆³⁻', svg: 'AlOH63-', type: 'Ion (أيون)', chg: '−3', calc: 'FC(Al) = 3−6−0 = −3 | FC(O) = 6−2−4 = 0 | FC(H) = 1−1−0 = 0', c: 'indigo' },
+        ];
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">12.</span> تمرين مهم: أي الهياكل جزيء متعادل وأيها أيون؟</h2>
+            ${biBlock(
+              'Which of the following structures are ions? Determine their charges.',
+              'أي من الهياكل التالية هي أيونات؟ مع تحديد الشحنة الخاصة بها.',
+              'الطريقة المضمونة: احسب FC لكل ذرة واجمعهم! لو المجموع = 0 يبقى جزيء (Molecule)، لو المجموع ≠ 0 يبقى أيون (Ion) وشحنته هي المجموع.'
+            )}
+            <div class="grid sm:grid-cols-2 gap-4">
+              ${items.map(it => `
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2.5 shadow-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="ltr font-extrabold text-base">${it.t}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-${it.c}-100 text-${it.c}-700 dark:bg-${it.c}-950/60 dark:text-${it.c}-300">${it.type} | شحنة: ${it.chg}</span>
+                  </div>
+                  <div class="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-2">${drawLewisSVG(it.svg, 8)}</div>
+                  <div class="text-xs ltr font-semibold text-slate-600 dark:text-slate-300 text-center">${it.calc}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 13: RESONANCE
+      if (id === 'resonance') {
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">13.</span> الرنين وهجين الرنين (Resonance)</h2>
+            ${biBlock(
+              'Resonant Structures: two or more possible structures for the same molecule. Neither structure is correct alone; the real structure is a hybrid of them (arrow ↔).',
+              'هياكل الرنين: هيكلين أو أكثر محتملين لنفس الجزيء. لا يعتبر أي هيكل وحده صحيحاً في الواقع، بل البنية الحقيقية هي هجين بينهما (نستخدم السهم ↔).',
+              'مثال الأوزون (O₃): التجربة أثبتت إن الرابطتين متساويتين في الطول (ليست واحدة طويلة أحادية وأخرى قصيرة ثنائية)!'
+            )}
+
+            <div class="grid lg:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+                <div class="font-extrabold text-sm">رنين الأوزون (O₃): V = 18 | N = 24 | B = 6 | L = 12</div>
+                <div class="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-3 overflow-x-auto">${drawLewisSVG('O3_res', 8)}</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <strong>الهيكل 1:</strong> O<sub>A</sub> = 0, O<sub>B</sub> = +1, O<sub>C</sub> = −1<br/>
+                  <strong>الهيكل 2:</strong> O<sub>A</sub> = −1, O<sub>B</sub> = +1, O<sub>C</sub> = 0
+                </div>
+              </div>
+              <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+                <div class="font-extrabold text-sm">هجين أيون الكربونات (CO₃²⁻) — شحنة جزئية −2/3</div>
+                <div class="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-3 flex items-center justify-center">${drawLewisSVG('CO3_hybrid', 8)}</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  الروابط الثلاث متكافئة (رابطة مزدوجة جزئية متقطعة) والشحنة −2 موزعة بالتساوي على 3 ذرات أكسجين = <strong>−2/3</strong> لكل ذرة.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 14: COMPLETE PRACTICE BANK (26 + 9)
+      if (id === 'practice-bank') {
+        const filtered = state.practiceFilter === 'all'
+          ? PRACTICE_MOLECULES
+          : PRACTICE_MOLECULES.filter(m => m.cat === state.practiceFilter);
+        const sel = PRACTICE_MOLECULES.find(m => m.id === state.selectedPracticeId);
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">14.</span> بنك التدريبات الكامل (26 لويس + 9 رنين)</h2>
+              <div class="flex gap-1.5 flex-wrap text-xs font-bold">
+                ${[
+                  { k: 'all', l: 'الكل (26)' },
+                  { k: 'normal', l: 'عادية (12)' },
+                  { k: 'odd', l: 'فردي/ثنائي (2)' },
+                  { k: 'deficient', l: 'ناقص (3)' },
+                  { k: 'expanded', l: 'تمدد (9)' },
+                ].map(f => `
+                  <button onclick="setPracticeFilter('${f.k}')" class="px-3 py-1 rounded-full transition ${state.practiceFilter === f.k ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'}">${f.l}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${sel ? `
+              <div class="rounded-2xl border-2 border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="ltr text-lg font-extrabold text-indigo-700 dark:text-indigo-300">${sel.f}</div>
+                  <div class="text-xs sm:text-sm ltr font-bold">V = ${sel.V} &nbsp;|&nbsp; N = ${sel.N} &nbsp;|&nbsp; B = ${sel.B} &nbsp;|&nbsp; L = ${sel.L}</div>
+                  <div class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">الشحنة الاسمية: ${sel.fc} &nbsp;|&nbsp; عدد صيغ الرنين: ${sel.res}</div>
+                </div>
+                <button onclick="selectPractice(null)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-xs font-bold border border-slate-200 dark:border-slate-700">إغلاق</button>
+              </div>
+            ` : `<p class="text-xs text-slate-500">اضغط على أي جزيء بالأسفل لفتح أرقامه الكاملة (V, N, B, L) والشحنة الاسمية فوراً:</p>`}
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+              ${filtered.map(m => `
+                <button onclick="selectPractice('${m.id}')" class="p-3 rounded-xl border text-center transition hover:shadow-md ${state.selectedPracticeId === m.id ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'}">
+                  <div class="ltr font-extrabold text-base">${m.f}</div>
+                  <div class="text-[10px] font-bold text-slate-500 mt-0.5">${m.res > 1 ? `رنين: ${m.res}` : `V=${m.V}`}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+              <div class="font-extrabold text-sm mb-2.5">ملخص عدد صيغ الرنين للـ 9 جزيئات في صفحة 47</div>
+              <div class="grid sm:grid-cols-3 gap-2 text-xs">
+                ${RESONANCE_LIST.map(r => `
+                  <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="ltr font-extrabold text-indigo-600 dark:text-indigo-400">${r.f}</div>
+                      <div class="text-[11px] text-slate-500">${r.note}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-extrabold shrink-0">${r.count}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 15: INTERACTIVE EXAM HUB
+      if (id === 'exam-hub') {
+        const pool = state.retryWrongOnly
+          ? EXAM_QUESTIONS.filter(q => state.wrongIds.includes(q.id))
+          : EXAM_QUESTIONS;
+
+        if (state.retryWrongOnly && pool.length === 0) {
+          return `
+            <div class="rounded-2xl border border-emerald-200 bg-white dark:bg-slate-900 p-8 text-center space-y-3">
+              <div class="text-3xl">🎉</div>
+              <h3 class="text-lg font-extrabold">مفيش أخطاء متبقية حالياً!</h3>
+              <button onclick="startFullExam()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">ارجع لكل الأسئلة (14)</button>
+            </div>
+          `;
+        }
+
+        const qIdx = Math.min(state.examIndex, pool.length - 1);
+        const q = pool[qIdx];
+        const chosen = state.examAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const showFeedback = (state.examMode === 'practice' && isAnswered) || state.examSubmitted;
+
+        const score = pool.filter(x => state.examAnswers[x.id] === x.ans).length;
+        const answeredCount = pool.filter(x => state.examAnswers[x.id] !== undefined).length;
+
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-indigo-500">15.</span> مركز الامتحان التفاعلي</h2>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="setExamMode('practice')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold ${state.examMode==='practice' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'}">وضع التدريب</button>
+                <button onclick="setExamMode('exam')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold ${state.examMode==='exam' ? 'bg-rose-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'}">وضع الامتحان</button>
+                <button onclick="toggleQuizAr()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">${state.showQuizAr ? 'إخفاء ترجمة السؤال' : 'إظهار ترجمة السؤال'}</button>
+                <button onclick="resetExam()" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">إعادة المحاولة</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span>السؤال ${qIdx + 1} من ${pool.length} ${state.retryWrongOnly ? '(مراجعة الأخطاء فقط)' : ''}</span>
+              <span>تم حل: ${answeredCount} / ${pool.length}</span>
+              ${(state.examMode === 'practice' || state.examSubmitted) ? `<span class="text-emerald-600">النتيجة: ${score} / ${pool.length}</span>` : `<span class="text-rose-500">التصحيح بعد التسليم</span>`}
+            </div>
+
+            <!-- Question Card -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">${q.tag}</span>
+                <span class="text-[11px] font-bold text-slate-500">${q.type === 'tf' ? 'صح / خطأ' : 'اختيار من متعدد'}</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="ltr text-sm sm:text-base font-extrabold leading-relaxed">${q.en}</div>
+                ${state.showQuizAr ? `<div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">${q.ar}</div>` : ''}
+              </div>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                ${q.opts.map((op, oi) => {
+                  let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-indigo-400';
+                  if (showFeedback) {
+                    if (oi === q.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200';
+                    else if (chosen === oi) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200';
+                  } else if (chosen === oi) {
+                    cls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 ring-2 ring-indigo-500/30';
+                  }
+                  return `
+                    <button onclick="answerQuestion('${q.id}', ${oi})" class="text-right rounded-xl border p-3 transition ${cls}">
+                      <div class="ltr text-sm font-bold">${op.en}</div>
+                      ${state.showQuizAr ? `<div class="text-xs opacity-85 mt-0.5">${op.ar}</div>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${showFeedback ? `
+                <div class="rounded-xl p-3 text-xs sm:text-sm ${chosen === q.ans ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200' : 'bg-rose-50 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200'}">
+                  <strong>${chosen === q.ans ? '✅ إجابة صحيحة!' : '❌ إجابة غير صحيحة:'}</strong> ${q.exp}
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between pt-2">
+                <button onclick="setExamIndex(${Math.max(0, qIdx-1)})" ${qIdx===0?'disabled':''} class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40">السؤال السابق</button>
+                ${state.examMode === 'exam' && !state.examSubmitted ? `
+                  <button onclick="submitExam()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">تسليم الامتحان وعرض النتيجة</button>
+                ` : ''}
+                <button onclick="setExamIndex(${Math.min(pool.length-1, qIdx+1)})" ${qIdx===pool.length-1?'disabled':''} class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold disabled:opacity-40">السؤال التالي</button>
+              </div>
+            </div>
+
+            <!-- Bottom Question Numbers -->
+            <div class="flex flex-wrap gap-1.5 justify-center pt-1">
+              ${pool.map((item, i) => {
+                const c = state.examAnswers[item.id];
+                let btnCls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+                if (i === qIdx) btnCls = 'ring-2 ring-indigo-500 border-indigo-500 font-extrabold';
+                if ((state.examMode === 'practice' || state.examSubmitted) && c !== undefined) {
+                  btnCls += c === item.ans ? ' bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-200' : ' bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200';
+                } else if (c !== undefined) {
+                  btnCls += ' bg-indigo-100 dark:bg-indigo-950/70';
+                }
+                return `<button onclick="setExamIndex(${i})" class="w-8 h-8 rounded-lg border text-xs font-bold transition ${btnCls}">${i+1}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 16: WEAKNESSES & CHEAT SHEET
+      if (id === 'weaknesses') {
+        const missed = EXAM_QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+        return `
+          <div class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold"><span class="text-rose-500">16.</span> سلايد نقط الضعف + ورقة ليلة الامتحان</h2>
+
+            <div class="rounded-2xl border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-900 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-extrabold text-sm">الأسئلة التي أخطأت فيها (${missed.length})</div>
+                <div class="flex gap-2">
+                  ${missed.length > 0 ? `<button onclick="retryWeaknesses()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">تدرّب على الأخطاء فقط</button>` : ''}
+                  ${missed.length > 0 ? `<button onclick="clearWeaknesses()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-bold">مسح القائمة</button>` : ''}
+                </div>
+              </div>
+              ${missed.length === 0 ? `
+                <div class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-xl">رائع! لا توجد أخطاء مسجلة حالياً. حل الامتحان في سلايد 15 وأي سؤال تخطئ فيه سيتجمع هنا تلقائياً.</div>
+              ` : `
+                <div class="space-y-2">
+                  ${missed.map(q => `
+                    <div class="p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50 text-xs sm:text-sm">
+                      <div class="ltr font-bold">${q.en}</div>
+                      <div class="text-emerald-700 dark:text-emerald-300 font-semibold mt-1">الإجابة الصحيحة: ${q.opts[q.ans].ar} — ${q.exp}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-5 space-y-3">
+              <div class="font-extrabold text-base flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> ورقة القوانين السريعة (ليلة الامتحان)</div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="bg-white/10 rounded-xl p-3"><div class="ltr font-extrabold text-cyan-300">B = N − V</div><div class="mt-1 text-slate-200">إلكترونات الروابط (÷2 = عدد الروابط)</div></div>
+                <div class="bg-white/10 rounded-xl p-3"><div class="ltr font-extrabold text-emerald-300">L = V − B</div><div class="mt-1 text-slate-200">الإلكترونات الحرة (÷2 = أزواج حرة)</div></div>
+                <div class="bg-white/10 rounded-xl p-3"><div class="ltr font-extrabold text-amber-300">FC = V − L − ½B</div><div class="mt-1 text-slate-200">الشحنة الاسمية (0 هو الأفضل دائماً)</div></div>
+                <div class="bg-white/10 rounded-xl p-3"><div class="ltr font-extrabold text-rose-300">Never Central: H, F</div><div class="mt-1 text-slate-200">Be=4e⁻ | B,Al=6e⁻ | الدورة 3=10,12e⁻</div></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // NAVIGATION & RENDER ENGINE
+    // =========================================================================
+    function renderNav() {
+      const html = SLIDES.map((s, i) => `
+        <button onclick="goToSlide(${i}); closeDrawer();" class="w-full text-right px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2.5 transition ${state.currentSlide === i ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <span class="w-5 h-5 rounded-md text-[10px] font-extrabold flex items-center justify-center shrink-0 ${state.currentSlide === i ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${s.num}</span>
+          <span class="truncate">${s.title}</span>
+        </button>
+      `).join('');
+      document.getElementById('slideNavList').innerHTML = html;
+      document.getElementById('mobileSlideNavList').innerHTML = html;
+    }
+
+    function renderAll() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      document.body.classList.toggle('hide-orig', !state.showOrig);
+      document.body.classList.toggle('hide-ar', !state.showAr);
+      document.body.classList.toggle('hide-simple', !state.showSimple);
+
+      document.getElementById('toggleOrig').setAttribute('data-active', state.showOrig);
+      document.getElementById('toggleAr').setAttribute('data-active', state.showAr);
+      document.getElementById('toggleSimple').setAttribute('data-active', state.showSimple);
+
+      const themeIcon = document.getElementById('themeIcon');
+      themeIcon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+
+      const container = document.getElementById('slideContainer');
+      container.innerHTML = `<div class="slide-enter">${renderSlideContent(state.currentSlide)}</div>`;
+
+      const total = SLIDES.length;
+      const cur = state.currentSlide + 1;
+      document.getElementById('progressBar').style.width = `${(cur / total) * 100}%`;
+      document.getElementById('sidebarProgressText').textContent = `${cur} / ${total}`;
+      document.getElementById('bottomSlideCounter').textContent = `${cur} / ${total} — ${SLIDES[state.currentSlide].title}`;
+      document.getElementById('prevSlideBtn').disabled = state.currentSlide === 0;
+      document.getElementById('nextSlideBtn').disabled = state.currentSlide === total - 1;
+
+      renderNav();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Global action handlers
+    window.goToSlide = (i) => {
+      state.currentSlide = Math.max(0, Math.min(SLIDES.length - 1, i));
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.setCoreMol = (k) => { state.activeCoreMol = k; state.coreStep = 8; renderAll(); };
+    window.setCoreStep = (n) => { state.coreStep = n; renderAll(); };
+    window.setQuizMol = (k) => { state.activeQuizMol = k; renderAll(); };
+    window.setDeficientMol = (k) => { state.activeDeficientMol = k; renderAll(); };
+    window.setExpandedMol = (k) => { state.activeExpandedMol = k; renderAll(); };
+    window.setPracticeFilter = (f) => { state.practiceFilter = f; state.selectedPracticeId = null; renderAll(); };
+    window.selectPractice = (id) => { state.selectedPracticeId = id; renderAll(); };
+
+    // Exam actions
+    window.setExamMode = (m) => { state.examMode = m; state.examSubmitted = false; renderAll(); };
+    window.toggleQuizAr = () => { state.showQuizAr = !state.showQuizAr; renderAll(); };
+    window.setExamIndex = (i) => { state.examIndex = i; renderAll(); };
+    window.answerQuestion = (qId, oi) => {
+      if (state.examSubmitted && state.examMode === 'exam') return;
+      state.examAnswers[qId] = oi;
+      const q = EXAM_QUESTIONS.find(x => x.id === qId);
+      if (q && state.examMode === 'practice') {
+        if (oi !== q.ans && !state.wrongIds.includes(qId)) state.wrongIds.push(qId);
+        if (oi === q.ans && state.retryWrongOnly) state.wrongIds = state.wrongIds.filter(id => id !== qId);
+        persistState();
+      }
+      renderAll();
+    };
+    window.submitExam = () => {
+      state.examSubmitted = true;
+      EXAM_QUESTIONS.forEach(q => {
+        if (state.examAnswers[q.id] !== undefined && state.examAnswers[q.id] !== q.ans && !state.wrongIds.includes(q.id)) {
+          state.wrongIds.push(q.id);
+        }
+      });
+      persistState();
+      showToast('تم تسليم الامتحان وتحديث سلايد نقط الضعف!');
+      renderAll();
+    };
+    window.resetExam = () => {
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examIndex = 0;
+      state.retryWrongOnly = false;
+      renderAll();
+    };
+    window.retryWeaknesses = () => {
+      state.retryWrongOnly = true;
+      state.examMode = 'practice';
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.examIndex = 0;
+      goToSlide(14);
+    };
+    window.startFullExam = () => {
+      state.retryWrongOnly = false;
+      state.examIndex = 0;
+      renderAll();
+    };
+    window.clearWeaknesses = () => {
+      state.wrongIds = [];
+      persistState();
+      showToast('تم مسح قائمة نقط الضعف');
+      renderAll();
+    };
+
+    // Drawer helpers
+    window.closeDrawer = () => document.getElementById('mobileDrawer').classList.add('hidden');
+    document.getElementById('menuToggleBtn').addEventListener('click', () => document.getElementById('mobileDrawer').classList.remove('hidden'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', window.closeDrawer);
+    document.getElementById('mobileDrawerBackdrop').addEventListener('click', window.closeDrawer);
+
+    // Top-bar listeners
+    document.getElementById('toggleOrig').addEventListener('click', () => { state.showOrig = !state.showOrig; renderAll(); });
+    document.getElementById('toggleAr').addEventListener('click', () => { state.showAr = !state.showAr; renderAll(); });
+    document.getElementById('toggleSimple').addEventListener('click', () => { state.showSimple = !state.showSimple; renderAll(); });
+    document.getElementById('themeBtn').addEventListener('click', () => { state.darkMode = !state.darkMode; persistState(); renderAll(); });
+
+    // Prev / Next buttons
+    document.getElementById('prevSlideBtn').addEventListener('click', () => goToSlide(state.currentSlide - 1));
+    document.getElementById('nextSlideBtn').addEventListener('click', () => goToSlide(state.currentSlide + 1));
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') goToSlide(state.currentSlide + 1);
+      if (e.key === 'ArrowRight') goToSlide(state.currentSlide - 1);
+    });
+
+    // Init
+    renderAll();
+  </script>
+</body>
+</html>
